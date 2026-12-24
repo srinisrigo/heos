@@ -1,43 +1,35 @@
-version: '3'
-
 services:
-
-  heosolddb:
-    container_name: heosolddb
-    image: mysql:5.5
-    environment:
-      MYSQL_ROOT_PASSWORD: tcfPm)y_Io7nLt9c
-      MYSQL_USER: admin
-      MYSQL_PASSWORD: Szigony123$$
-      MYSQL_DATABASE: heos
-      MYSQL_ROOT_HOST: "%"
-    ports:
-      - "3307:3306"
-    networks:
-      vpcbr:
-        ipv4_address: 172.29.0.2
         
-  heosold-apache:
-    container_name: heosold-apache
-    # image: php:5.6-apache
-    build: .
-    depends_on:
-      - heosolddb
-    environment:
-      - DEBUG=false
-    volumes:
-      - .:/var/www/html/
+  mysql5:
+    image: mysql:5.7
+    container_name: mysql5
     ports:
-      - 3030:80
-      - 3031:443
+      - "3306:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=admin
+      - MYSQL_DATABASE=heos
+      - MYSQL_ROOT_HOST=%
     networks:
       vpcbr:
-        ipv4_address: 172.29.0.3
+        ipv4_address: 172.19.0.2
+
+  heos:
+    container_name: heos
+    image: porchn/php5.6-apache
+    ports:
+      - "80:80"
+    volumes:
+      - ../softwares/Heos:/var/www/html
+    restart: always
+    networks:
+      vpcbr:
+        ipv4_address: 172.19.0.3
 
 networks:
   vpcbr:
     driver: bridge
     ipam:
      config:
-       - subnet: 172.29.0.0/16
-         gateway: 172.29.0.1
+       - subnet: 172.19.0.0/16
+         gateway: 172.19.0.1
+
