@@ -90,8 +90,8 @@ $CourseDurationTxt= implode(" ", $DurationImp);
 $ModeOfCourse=$_POST['ModeOfCourse'];
 $Levelofcourse=$_POST['Levelofcourse'];
 $UniversityId=$_POST['UniversityName'];
-$Scholorship=$_POST['Scholarship'];
-if(!empty($_POST['amount'])) $ScholorshipAmount=$_POST['amount']; else $ScholorshipAmount=0;
+$Scholarship=$_POST['Scholarship'];
+if(!empty($_POST['amount'])) $ScholarshipAmount=$_POST['amount']; else $ScholarshipAmount=0;
 if(!empty($_POST['ects'])) $EctsScheme=$_POST['ects']; else $EctsScheme='off';
 if(!empty($_POST['nofcredit'])) $TotalCredits=$_POST['nofcredit']; else $TotalCredits=0;
 $NumOfSubjectTxt=$_POST['NumOfSubjectTxt'];
@@ -104,7 +104,7 @@ $CourseCount=mysql_result($query,0);
 
 if($CourseCount==0)
 {
-$queryCourseInsert=mysql_query("insert into coursedetails values('0','$CourseCodeTxt','$CourseNameTxt','$CourseDurationTxt','$ModeOfCourse','$UniversityId','$Scholorship','$ScholorshipAmount','$EctsScheme','$TotalCredits','$ExpApplicant','$NoYears','$MinAge','$NumOfSubjectTxt','$Levelofcourse','$noofterms')");
+$queryCourseInsert=mysql_query("insert into coursedetails values('0','$CourseCodeTxt','$CourseNameTxt','$CourseDurationTxt','$ModeOfCourse','$UniversityId','$Scholarship','$ScholarshipAmount','$EctsScheme','$TotalCredits','$ExpApplicant','$NoYears','$MinAge','$NumOfSubjectTxt','$Levelofcourse','$noofterms')");
 echo "<script type='text/javascript'>alert('Successfully Inserted')</script>";
 MainForm();
 CourseDetailsFill();
@@ -153,8 +153,9 @@ $CourseCode=$Fetch["CourseCode"];
 $CourseName=$Fetch["CourseName"];
 $CourseDuration=$Fetch["CourseDuration"];
 $NoOfTerms=$Fetch["NoOfTerms"];
-$LevelOfTheCourse=$Fetch["CourseLevel"];
-$select=mysql_query("select levelname from levelmaster where recordid='$LevelOfTheCourse'"); $LevelOfTheCourse=mysql_result($select,0);
+$LevelOfTheCourse=$Fetch["LevelOfTheCourse"];
+$select=mysql_query("select levelname from levelmaster where recordid='$LevelOfTheCourse'");
+$LevelOfTheCourse=mysql_result($select,0);
 $NoOFSubjects=$Fetch["NoOfSubjects"];
 
 print "<tr><td name=d[] value=$sno>$sno</td>
@@ -315,8 +316,8 @@ $CourseDurationTxt= implode(" ", $DurationImp);
 $ModeOfCourse=$_POST['ModeOfCourse'];
 $Levelofcourse=$_POST['Levelofcourse'];
 $UniversityId=$_POST['UniversityName'];
-$Scholorship=$_POST['Scholarship'];
-if(!empty($_POST['amount'])) $ScholorshipAmount=$_POST['amount']; else $ScholorshipAmount=0;
+$Scholarship=$_POST['Scholarship'];
+if(!empty($_POST['amount'])) $ScholarshipAmount=$_POST['amount']; else $ScholarshipAmount=0;
 if(!empty($_POST['ects'])) $EctsScheme=$_POST['ects']; else $EctsScheme='off';
 if(!empty($_POST['nofcredit'])) $TotalCredits=$_POST['nofcredit']; else $TotalCredits=0;
 $NumOfSubjectTxt=$_POST['NumOfSubjectTxt'];
@@ -326,7 +327,7 @@ if(!empty($_POST['nofexp'])) $NoYears=$_POST['nofexp']; else $NoYears=0;
 if(!empty($_POST['txtminage'])) $MinAge=$_POST['txtminage']; else $MinAge=0;
 
 
-$queryAgentUpdate=mysql_query("update coursedetails set CourseName='$CourseNameTxt',CourseDuration='$CourseDurationTxt',ModeOfCourse='$ModeOfCourse',CourseLevel='$Levelofcourse',UniversityId='$UniversityId',Scholorship='$Scholorship',ScholorshipAmount='$ScholorshipAmount',EctsScheme='$EctsScheme',TotalCredits='$TotalCredits',ExpApplicant='$ExpApplicant',NoYears='$NoYears',MinAge='$MinAge',NoOfSubjects='$NumOfSubjectTxt',CourseLevel='$Levelofcourse',NoOfTerms='$noofterms' where CourseCode='$CourseCodeTxt'");
+$queryAgentUpdate=mysql_query("update coursedetails set CourseName='$CourseNameTxt',CourseDuration='$CourseDurationTxt',ModeOfCourse='$ModeOfCourse',LevelOfTheCourse='$Levelofcourse',UniversityId='$UniversityId',Scholarship='$Scholarship',ScholarshipAmount='$ScholarshipAmount',EctsScheme='$EctsScheme',TotalCredits='$TotalCredits',ExpApplicant='$ExpApplicant',NoYears='$NoYears',MinAge='$MinAge',NoOfSubjects='$NumOfSubjectTxt',LevelOfTheCourse='$Levelofcourse',NoOfTerms='$noofterms' where CourseCode='$CourseCodeTxt'");
 if($queryAgentUpdate)echo "<script type='text/javascript'>alert('Updated Successfully')</script>"; else echo 'Error';
 MainForm();
 CourseDetailsFill();
@@ -358,18 +359,16 @@ $CourseCode=$ExecEdit["CourseCode"];
 $CourseName=$ExecEdit["CourseName"];
 $CourseDuration=$ExecEdit["CourseDuration"];
 $ModeOfCourse=$ExecEdit["ModeOfCourse"];
-$LevelOfTheCourse=$ExecEdit["CourseLevel"];
-$NoOFSubjects=$ExecEdit["NoOfSubjects"];
+$LevelOfTheCourse=$ExecEdit["LevelOfTheCourse"];
 $UniversityId=$ExecEdit["UniversityId"];
-$Scholorship=$ExecEdit["Scholorship"];
-$ScholorshipAmount=$ExecEdit['ScholorshipAmount'];
+$Scholarship=$ExecEdit["Scholarship"];
+$ScholarshipAmount=$ExecEdit['ScholarshipAmount'];
 $EctsScheme=$ExecEdit['EctsScheme'];
 $TotalCredits=$ExecEdit['TotalCredits'];
 $ExpApplicant=$ExecEdit['ExpApplicant'];
 $NoYears=$ExecEdit['NoYears'];
 $MinAge=$ExecEdit['MinAge'];
 $NoOfSubjects=$ExecEdit['NoOfSubjects'];
-$LevelOfTheCourse=$ExecEdit['CourseLevel'];
 $NoOfTerms=$ExecEdit["NoOfTerms"];
 //$experience=$ExecEdit["experience"];
 
@@ -378,7 +377,7 @@ if(array_key_exists($CourseCode,$arrayagent))
 {
 $sql="select UniversityName from universitydetails where UniversityId='$UniversityId'";
 $rs=mysql_query($sql);
-$UniversityName = mysql_result($rs,"UniversityName");
+$UniversityName = mysql_result($rs,0);
 
 // $sql1="select MarkSchemeName from markschemedetails where MarkSchemeId='$MarkSchemeId'";
 //$rs1=mysql_query($sql1);
@@ -386,9 +385,9 @@ $UniversityName = mysql_result($rs,"UniversityName");
 
 $queryselectCourse1="select CourseId from coursedetails where CourseCode='$CourseCode'";
 $queryselectCourseexec1=mysql_query($queryselectCourse1);
-$CourseId1 = mysql_result($queryselectCourseexec1,"CourseCode");
+$CourseId1 = mysql_result($queryselectCourseexec1,0);
 
-EditForm($CourseId,$CourseCode,$CourseName,$CourseDuration,$ModeOfCourse,$UniversityId,$Scholorship,$ScholorshipAmount,$EctsScheme,$TotalCredits,$ExpApplicant,$NoYears,$MinAge,$NoOfSubjects,$LevelOfTheCourse,$NoOfTerms);
+EditForm($CourseId,$CourseCode,$CourseName,$CourseDuration,$ModeOfCourse,$UniversityId,$Scholarship,$ScholarshipAmount,$EctsScheme,$TotalCredits,$ExpApplicant,$NoYears,$MinAge,$NoOfSubjects,$LevelOfTheCourse,$NoOfTerms);
 }
 }
 }
@@ -445,7 +444,7 @@ echo" </select>&nbsp;&nbsp;&nbsp;&nbsp;<a href='UniversityDetails.php'>New</a></
 <tr><td align='center' colspan='4'><input type='submit' id='AddButton' value='Add' name='AddButton' onclick='return course_details_validation();'></td></tr></table></form>\n";
 }
 
-function EditForm($CourseId,$CourseCode,$CourseName,$CourseDuration,$ModeOfCourse,$UniversityId,$Scholorship,$ScholorshipAmount,$EctsScheme,$TotalCredits,$ExpApplicant,$NoYears,$MinAge,$NoOfSubjects,$LevelOfTheCourse,$NoOfTerms)
+function EditForm($CourseId,$CourseCode,$CourseName,$CourseDuration,$ModeOfCourse,$UniversityId,$Scholarship,$ScholarshipAmount,$EctsScheme,$TotalCredits,$ExpApplicant,$NoYears,$MinAge,$NoOfSubjects,$LevelOfTheCourse,$NoOfTerms)
 {
 
 $Duration = explode(" ", $CourseDuration);
@@ -491,11 +490,11 @@ if($UniversityId==$EUniversityId) echo"<option value=$EUniversityId selected>$Un
 echo" </select>&nbsp;&nbsp;&nbsp;&nbsp;<a href='UniversityDetails.php'>New</a></td></tr>
 <tr><td>Scholarship</td><td>";
 
-if($Scholorship=='yes') print "<input type='radio' id='radio1' name='Scholarship' value='yes' onclick='sAmount(this.value)' checked>Yes";
+if($Scholarship=='yes') print "<input type='radio' id='radio1' name='Scholarship' value='yes' onclick='sAmount(this.value)' checked>Yes";
 else print "<input type='radio' id='radio1' name='Scholarship' value='yes' onclick='sAmount(this.value)'>Yes";
-if($Scholorship=='no') print "<input type='radio' id='radio2' name='Scholarship' value='no' onclick='sAmount(this.value)' checked>No";
+if($Scholarship=='no') print "<input type='radio' id='radio2' name='Scholarship' value='no' onclick='sAmount(this.value)' checked>No";
 else print "<input type='radio' id='radio2' name='Scholarship' value='no' onclick='sAmount(this.value)'>No";
-if($Scholorship=='yes') print "&nbsp;&nbsp;&nbsp;<input type='text' name='amount' id='amount' value='$ScholorshipAmount' size=3>%";
+if($Scholarship=='yes') print "&nbsp;&nbsp;&nbsp;<input type='text' name='amount' id='amount' value='$ScholarshipAmount' size=3>%";
 else print "&nbsp;&nbsp;&nbsp;<input type='text' name='amount' id='amount' disabled value='0' size=3>%";
 
 print "</td><td>ECTS</td><td>";

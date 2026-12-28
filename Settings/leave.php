@@ -176,11 +176,11 @@ $sno=$sno+1;
 }
 print "<tr><td align=center colspan=10>";
 if($page == 1) echo "Previous";
-else echo "<a href='leaveMaster.php?page=" . ($page - 1) . "'>Previous</a>";
+else echo "<a href='leave.php?page=" . ($page - 1) . "'>Previous</a>";
 print " ||  ";
 if($page == $pager->numPages) // this is the last page - there is no next page
 echo "Next";
-else echo "<a href='leaveMaster.php?page=" . ($page + 1) . "'>Next</a>";
+else echo "<a href='leave.php?page=" . ($page + 1) . "'>Next</a>";
 print "<br>$page of $pager->numPages</td></tr></table></form>";
 }
 }
@@ -220,7 +220,7 @@ deletefill();
 $LeaveMasterfordelete=$_POST['deleteButton'];
 
 $_SESSION['LeaveMasterFordelete']=$LeaveMasterfordelete;
-echo "<script langauge='javascript'>var result=confirm('Are You Sure Want to Delete');if(result){val='delete';self.location='leaveMaster.php?cat=' + val;}else{val='dontdelete';self.location='leaveMaster.php?cat=' + val;}</script>";
+echo "<script langauge='javascript'>var result=confirm('Are You Sure Want to Delete');if(result){val='delete';self.location='leave.php?cat=' + val;}else{val='dontdelete';self.location='leave.php?cat=' + val;}</script>";
 
 
 }

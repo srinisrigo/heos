@@ -1,13 +1,13 @@
--- MySQL dump 10.13  Distrib 8.0.33, for Linux (x86_64)
+-- MySQL dump 10.13  Distrib 5.7.44, for Win64 (x86_64)
 --
 -- Host: localhost    Database: heos
 -- ------------------------------------------------------
--- Server version	8.0.33
+-- Server version	5.7.44
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!50503 SET NAMES utf8mb4 */;
+/*!40101 SET NAMES utf8 */;
 /*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
 /*!40103 SET TIME_ZONE='+00:00' */;
 /*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
@@ -21,16 +21,16 @@
 
 DROP TABLE IF EXISTS `146eee176vimal71`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `146eee176vimal71` (
-  `recordId` bigint NOT NULL AUTO_INCREMENT,
+  `recordId` bigint(20) NOT NULL AUTO_INCREMENT,
   `studentid` varchar(20) DEFAULT NULL,
   `studentname` varchar(75) DEFAULT NULL,
-  `Test` int DEFAULT NULL,
-  `total` int DEFAULT NULL,
+  `Test` int(11) DEFAULT NULL,
+  `total` int(11) DEFAULT NULL,
   `status` varchar(6) DEFAULT NULL,
   PRIMARY KEY (`recordId`)
-) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -49,9 +49,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `agentmaster`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `agentmaster` (
-  `AgentId` bigint NOT NULL AUTO_INCREMENT,
+  `AgentId` bigint(20) NOT NULL AUTO_INCREMENT,
   `AgentCode` varchar(5) NOT NULL DEFAULT '',
   `AgentName` varchar(50) DEFAULT NULL,
   `AgentCategory` varchar(25) DEFAULT NULL,
@@ -64,10 +64,10 @@ CREATE TABLE `agentmaster` (
   `AgentCommission` double DEFAULT NULL,
   `AgentAccountNo` varchar(50) DEFAULT NULL,
   `AgentModeOfPayment` varchar(50) NOT NULL DEFAULT '',
-  `PaymentDurationNo` int NOT NULL DEFAULT '0',
+  `PaymentDurationNo` int(11) NOT NULL DEFAULT '0',
   `PaymentDuration` varchar(30) DEFAULT NULL,
   PRIMARY KEY (`AgentId`)
-) ENGINE=MyISAM AUTO_INCREMENT=225 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=225 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -86,16 +86,16 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `applicantdetails`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `applicantdetails` (
-  `recordid` bigint NOT NULL AUTO_INCREMENT,
+  `recordid` bigint(20) NOT NULL AUTO_INCREMENT,
   `title` varchar(8) DEFAULT NULL,
   `firstname` varchar(30) DEFAULT NULL,
   `middlename` varchar(30) DEFAULT NULL,
   `lastname` varchar(30) DEFAULT NULL,
   `intake` varchar(15) DEFAULT NULL,
   `levelofeducation` varchar(10) DEFAULT NULL,
-  `experience` tinyint NOT NULL DEFAULT '0',
+  `experience` tinyint(4) NOT NULL DEFAULT '0',
   `course` varchar(50) NOT NULL DEFAULT '',
   `mailid` varchar(80) NOT NULL DEFAULT '',
   `applicantid` varchar(25) DEFAULT NULL,
@@ -114,11 +114,11 @@ CREATE TABLE `applicantdetails` (
   `photocopy` varchar(30) DEFAULT NULL,
   `course1` varchar(50) DEFAULT NULL,
   `institute1` varchar(50) DEFAULT NULL,
-  `duration1` int DEFAULT NULL,
+  `duration1` int(11) DEFAULT NULL,
   `grade1` char(2) DEFAULT NULL,
   `course2` varchar(50) DEFAULT NULL,
   `institute2` varchar(50) DEFAULT NULL,
-  `duration2` int DEFAULT NULL,
+  `duration2` int(11) DEFAULT NULL,
   `grade2` char(2) DEFAULT NULL,
   `employer1` varchar(50) DEFAULT NULL,
   `designation1` varchar(45) DEFAULT NULL,
@@ -140,11 +140,11 @@ CREATE TABLE `applicantdetails` (
   `refrelationship2` varchar(45) DEFAULT NULL,
   `refphonenumber2` varchar(30) DEFAULT NULL,
   `refemail2` varchar(80) DEFAULT NULL,
-  `STATUS` tinyint DEFAULT NULL,
-  `visa` tinyint DEFAULT NULL,
-  `appfill` tinyint DEFAULT '0',
+  `STATUS` tinyint(4) DEFAULT NULL,
+  `visa` tinyint(4) DEFAULT NULL,
+  `appfill` tinyint(4) DEFAULT '0',
   PRIMARY KEY (`recordid`,`mailid`)
-) ENGINE=InnoDB AUTO_INCREMENT=64 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=64 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -163,19 +163,19 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `arreardetails`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `arreardetails` (
-  `RecordId` int NOT NULL AUTO_INCREMENT,
+  `RecordId` int(11) NOT NULL AUTO_INCREMENT,
   `Intake` varchar(50) DEFAULT NULL,
   `CourseCode` varchar(50) DEFAULT NULL,
-  `Term` int DEFAULT NULL,
+  `Term` int(11) DEFAULT NULL,
   `SubjectCode` varchar(50) DEFAULT NULL,
-  `NoOfStudents` int DEFAULT NULL,
+  `NoOfStudents` int(11) DEFAULT NULL,
   `Criteria` varchar(50) DEFAULT NULL,
-  `ExamNameId` int DEFAULT NULL,
-  `SectionId` int DEFAULT NULL,
+  `ExamNameId` int(11) DEFAULT NULL,
+  `SectionId` int(11) DEFAULT NULL,
   PRIMARY KEY (`RecordId`)
-) ENGINE=MyISAM AUTO_INCREMENT=82 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=82 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -194,15 +194,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `assestmentdetails`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `assestmentdetails` (
-  `AssestmenId` int NOT NULL AUTO_INCREMENT,
+  `AssestmenId` int(11) NOT NULL AUTO_INCREMENT,
   `Criteria` varchar(50) DEFAULT NULL,
   `AssestmentType` varchar(50) DEFAULT NULL,
-  `Marks` int NOT NULL DEFAULT '0',
-  `DefaultMark` int NOT NULL DEFAULT '0',
+  `Marks` int(11) NOT NULL DEFAULT '0',
+  `DefaultMark` int(11) NOT NULL DEFAULT '0',
   PRIMARY KEY (`AssestmenId`)
-) ENGINE=MyISAM AUTO_INCREMENT=66 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=66 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -221,19 +221,19 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `aug2008_level1_eee_1_eee601_sam`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `aug2008_level1_eee_1_eee601_sam` (
-  `RecordId` bigint NOT NULL AUTO_INCREMENT,
+  `RecordId` bigint(20) NOT NULL AUTO_INCREMENT,
   `UniversityName` varchar(50) DEFAULT NULL,
   `studentid` varchar(50) DEFAULT NULL,
   `studentname` varchar(50) DEFAULT NULL,
-  `Theory` bigint DEFAULT NULL,
-  `Practical` bigint DEFAULT NULL,
-  `Assignment` bigint DEFAULT NULL,
-  `Total` bigint DEFAULT NULL,
+  `Theory` bigint(20) DEFAULT NULL,
+  `Practical` bigint(20) DEFAULT NULL,
+  `Assignment` bigint(20) DEFAULT NULL,
+  `Total` bigint(20) DEFAULT NULL,
   `Pass` varchar(20) DEFAULT NULL,
   PRIMARY KEY (`RecordId`)
-) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -252,9 +252,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `aug2008_level1_eee_a_1_midterm`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `aug2008_level1_eee_a_1_midterm` (
-  `ExamId` bigint NOT NULL AUTO_INCREMENT,
+  `ExamId` bigint(20) NOT NULL AUTO_INCREMENT,
   `Section` varchar(5) DEFAULT NULL,
   `TermNo` varchar(50) DEFAULT NULL,
   `NameOfTheExam` varchar(50) DEFAULT NULL,
@@ -263,7 +263,7 @@ CREATE TABLE `aug2008_level1_eee_a_1_midterm` (
   `SlotName` varchar(50) DEFAULT NULL,
   `Arrear` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`ExamId`)
-) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -282,19 +282,19 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `aug2008_level1_mech_2_eee503_assestment1`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `aug2008_level1_mech_2_eee503_assestment1` (
-  `RecordId` bigint NOT NULL AUTO_INCREMENT,
+  `RecordId` bigint(20) NOT NULL AUTO_INCREMENT,
   `UniversityName` varchar(50) DEFAULT NULL,
   `studentid` varchar(50) DEFAULT NULL,
   `studentname` varchar(50) DEFAULT NULL,
-  `Theory` bigint DEFAULT NULL,
-  `Practical` bigint DEFAULT NULL,
-  `Assignment` bigint DEFAULT NULL,
-  `Total` bigint DEFAULT NULL,
+  `Theory` bigint(20) DEFAULT NULL,
+  `Practical` bigint(20) DEFAULT NULL,
+  `Assignment` bigint(20) DEFAULT NULL,
+  `Total` bigint(20) DEFAULT NULL,
   `Pass` varchar(20) DEFAULT NULL,
   PRIMARY KEY (`RecordId`)
-) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -313,19 +313,19 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `aug2008_level2_it_1_eee601_saas`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `aug2008_level2_it_1_eee601_saas` (
-  `RecordId` bigint NOT NULL AUTO_INCREMENT,
+  `RecordId` bigint(20) NOT NULL AUTO_INCREMENT,
   `UniversityName` varchar(50) DEFAULT NULL,
   `studentid` varchar(50) DEFAULT NULL,
   `studentname` varchar(50) DEFAULT NULL,
-  `Theory` bigint DEFAULT NULL,
-  `Practical` bigint DEFAULT NULL,
-  `Assignment` bigint DEFAULT NULL,
-  `Total` bigint DEFAULT NULL,
+  `Theory` bigint(20) DEFAULT NULL,
+  `Practical` bigint(20) DEFAULT NULL,
+  `Assignment` bigint(20) DEFAULT NULL,
+  `Total` bigint(20) DEFAULT NULL,
   `Pass` varchar(20) DEFAULT NULL,
   PRIMARY KEY (`RecordId`)
-) ENGINE=MyISAM AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=7 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -344,19 +344,19 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `aug2008_level2_it_2_mf331_sam`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `aug2008_level2_it_2_mf331_sam` (
-  `RecordId` bigint NOT NULL AUTO_INCREMENT,
+  `RecordId` bigint(20) NOT NULL AUTO_INCREMENT,
   `UniversityName` varchar(50) DEFAULT NULL,
   `studentid` varchar(50) DEFAULT NULL,
   `studentname` varchar(50) DEFAULT NULL,
-  `Theory` bigint DEFAULT NULL,
-  `Practical` bigint DEFAULT NULL,
-  `Assignment` bigint DEFAULT NULL,
-  `Total` bigint DEFAULT NULL,
+  `Theory` bigint(20) DEFAULT NULL,
+  `Practical` bigint(20) DEFAULT NULL,
+  `Assignment` bigint(20) DEFAULT NULL,
+  `Total` bigint(20) DEFAULT NULL,
   `Pass` varchar(20) DEFAULT NULL,
   PRIMARY KEY (`RecordId`)
-) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -375,9 +375,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `aug2008_level2_it_a_2_midterm`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `aug2008_level2_it_a_2_midterm` (
-  `ExamId` bigint NOT NULL AUTO_INCREMENT,
+  `ExamId` bigint(20) NOT NULL AUTO_INCREMENT,
   `Section` varchar(5) DEFAULT NULL,
   `TermNo` varchar(50) DEFAULT NULL,
   `NameOfTheExam` varchar(50) DEFAULT NULL,
@@ -386,7 +386,7 @@ CREATE TABLE `aug2008_level2_it_a_2_midterm` (
   `SlotName` varchar(50) DEFAULT NULL,
   `Arrear` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`ExamId`)
-) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -405,9 +405,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `aug2008_level2_it_b_2_midterm`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `aug2008_level2_it_b_2_midterm` (
-  `ExamId` bigint NOT NULL AUTO_INCREMENT,
+  `ExamId` bigint(20) NOT NULL AUTO_INCREMENT,
   `Section` varchar(5) DEFAULT NULL,
   `TermNo` varchar(50) DEFAULT NULL,
   `NameOfTheExam` varchar(50) DEFAULT NULL,
@@ -416,7 +416,7 @@ CREATE TABLE `aug2008_level2_it_b_2_midterm` (
   `SlotName` varchar(50) DEFAULT NULL,
   `Arrear` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`ExamId`)
-) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=2 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -435,10 +435,10 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `balance`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `balance` (
-  `recordid` bigint NOT NULL AUTO_INCREMENT,
-  `accountnumber` bigint NOT NULL DEFAULT '0',
+  `recordid` bigint(20) NOT NULL AUTO_INCREMENT,
+  `accountnumber` bigint(20) NOT NULL DEFAULT '0',
   `accountname` varchar(80) DEFAULT NULL,
   `bankname` varchar(100) DEFAULT NULL,
   `branchname` varchar(50) DEFAULT NULL,
@@ -449,7 +449,7 @@ CREATE TABLE `balance` (
   `lastdate` date DEFAULT NULL,
   `tablename` varchar(80) DEFAULT NULL,
   PRIMARY KEY (`recordid`)
-) ENGINE=InnoDB AUTO_INCREMENT=49 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=49 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -468,10 +468,10 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `bankdetails`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `bankdetails` (
   `recordid` bigint(100) unsigned zerofill NOT NULL AUTO_INCREMENT,
-  `accountnumber` bigint DEFAULT NULL,
+  `accountnumber` bigint(20) DEFAULT NULL,
   `accountname` varchar(75) DEFAULT NULL,
   `balance` double DEFAULT NULL,
   `bankname` varchar(80) DEFAULT NULL,
@@ -485,7 +485,7 @@ CREATE TABLE `bankdetails` (
   `website` varchar(80) DEFAULT NULL,
   `BalanceDate` date DEFAULT NULL,
   PRIMARY KEY (`recordid`)
-) ENGINE=MyISAM AUTO_INCREMENT=139 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=139 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -504,87 +504,87 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `billdetails`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `billdetails` (
-  `recordid` bigint NOT NULL AUTO_INCREMENT,
+  `recordid` bigint(20) NOT NULL AUTO_INCREMENT,
   `invoicenumber` varchar(50) DEFAULT NULL,
-  `quantity1` int DEFAULT NULL,
+  `quantity1` int(11) DEFAULT NULL,
   `particular1` varchar(150) DEFAULT NULL,
   `price1` double DEFAULT NULL,
   `amount1` double DEFAULT NULL,
-  `quantity2` int DEFAULT NULL,
+  `quantity2` int(11) DEFAULT NULL,
   `particular2` varchar(150) DEFAULT NULL,
   `price2` double DEFAULT NULL,
   `amount2` double DEFAULT NULL,
-  `quantity3` int DEFAULT NULL,
+  `quantity3` int(11) DEFAULT NULL,
   `particular3` varchar(150) DEFAULT NULL,
   `price3` double DEFAULT NULL,
   `amount3` double DEFAULT NULL,
-  `quantity4` int DEFAULT NULL,
+  `quantity4` int(11) DEFAULT NULL,
   `particular4` varchar(150) DEFAULT NULL,
   `price4` double DEFAULT NULL,
   `amount4` double DEFAULT NULL,
-  `quantity5` int DEFAULT NULL,
+  `quantity5` int(11) DEFAULT NULL,
   `particular5` varchar(150) DEFAULT NULL,
   `price5` double DEFAULT NULL,
   `amount5` double DEFAULT NULL,
-  `quantity6` int DEFAULT NULL,
+  `quantity6` int(11) DEFAULT NULL,
   `particular6` varchar(150) DEFAULT NULL,
   `price6` double DEFAULT NULL,
   `amount6` double DEFAULT NULL,
-  `quantity7` int DEFAULT NULL,
+  `quantity7` int(11) DEFAULT NULL,
   `particular7` varchar(150) DEFAULT NULL,
   `price7` double DEFAULT NULL,
   `amount7` double DEFAULT NULL,
-  `quantity8` int DEFAULT NULL,
+  `quantity8` int(11) DEFAULT NULL,
   `particular8` varchar(150) DEFAULT NULL,
   `price8` double DEFAULT NULL,
   `amount8` double DEFAULT NULL,
-  `quantity9` int DEFAULT NULL,
+  `quantity9` int(11) DEFAULT NULL,
   `particular9` varchar(150) DEFAULT NULL,
   `price9` double DEFAULT NULL,
   `amount9` double DEFAULT NULL,
-  `quantity10` int DEFAULT NULL,
+  `quantity10` int(11) DEFAULT NULL,
   `particular10` varchar(150) DEFAULT NULL,
   `price10` double DEFAULT NULL,
   `amount10` double DEFAULT NULL,
-  `quantity11` int DEFAULT NULL,
+  `quantity11` int(11) DEFAULT NULL,
   `particular11` varchar(150) DEFAULT NULL,
   `price11` double DEFAULT NULL,
   `amount11` double DEFAULT NULL,
-  `quantity12` int DEFAULT NULL,
+  `quantity12` int(11) DEFAULT NULL,
   `particular12` varchar(150) DEFAULT NULL,
   `price12` double DEFAULT NULL,
   `amount12` double DEFAULT NULL,
-  `quantity13` int DEFAULT NULL,
+  `quantity13` int(11) DEFAULT NULL,
   `particular13` varchar(150) DEFAULT NULL,
   `price13` double DEFAULT NULL,
   `amount13` double DEFAULT NULL,
-  `quantity14` int DEFAULT NULL,
+  `quantity14` int(11) DEFAULT NULL,
   `particular14` varchar(150) DEFAULT NULL,
   `price14` double DEFAULT NULL,
   `amount14` double DEFAULT NULL,
-  `quantity15` int DEFAULT NULL,
+  `quantity15` int(11) DEFAULT NULL,
   `particular15` varchar(150) DEFAULT NULL,
   `price15` double DEFAULT NULL,
   `amount15` double DEFAULT NULL,
-  `quantity16` int DEFAULT NULL,
+  `quantity16` int(11) DEFAULT NULL,
   `particular16` varchar(150) DEFAULT NULL,
   `price16` double DEFAULT NULL,
   `amount16` double DEFAULT NULL,
-  `quantity17` int DEFAULT NULL,
+  `quantity17` int(11) DEFAULT NULL,
   `particular17` varchar(150) DEFAULT NULL,
   `price17` double DEFAULT NULL,
   `amount17` double DEFAULT NULL,
-  `quantity18` int DEFAULT NULL,
+  `quantity18` int(11) DEFAULT NULL,
   `particular18` varchar(150) DEFAULT NULL,
   `price18` double DEFAULT NULL,
   `amount18` double DEFAULT NULL,
-  `quantity19` int DEFAULT NULL,
+  `quantity19` int(11) DEFAULT NULL,
   `particular19` varchar(150) DEFAULT NULL,
   `price19` double DEFAULT NULL,
   `amount19` double DEFAULT NULL,
-  `quantity20` int DEFAULT NULL,
+  `quantity20` int(11) DEFAULT NULL,
   `particular20` varchar(150) DEFAULT NULL,
   `price20` double DEFAULT NULL,
   `amount20` double DEFAULT NULL,
@@ -592,7 +592,7 @@ CREATE TABLE `billdetails` (
   `taxamount` double DEFAULT NULL,
   `total` double DEFAULT NULL,
   PRIMARY KEY (`recordid`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -611,15 +611,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `bookissue`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `bookissue` (
-  `IssueId` bigint NOT NULL AUTO_INCREMENT,
+  `IssueId` bigint(20) NOT NULL AUTO_INCREMENT,
   `UserId` varchar(50) DEFAULT NULL,
   `BookCode` varchar(50) DEFAULT NULL,
   `dateofissue` date DEFAULT NULL,
   `dateofexpiry` date DEFAULT NULL,
   PRIMARY KEY (`IssueId`)
-) ENGINE=MyISAM AUTO_INCREMENT=150 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=150 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -638,21 +638,21 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `bookmaster`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `bookmaster` (
-  `BookNo` bigint NOT NULL AUTO_INCREMENT,
+  `BookNo` bigint(20) NOT NULL AUTO_INCREMENT,
   `BookCode` varchar(50) DEFAULT NULL,
   `Title` varchar(100) NOT NULL DEFAULT '',
   `Author` varchar(150) NOT NULL DEFAULT '',
-  `PublicationId` int NOT NULL DEFAULT '0',
-  `IsbnNo` bigint DEFAULT NULL,
-  `NoofCopy` bigint DEFAULT NULL,
+  `PublicationId` int(11) NOT NULL DEFAULT '0',
+  `IsbnNo` bigint(20) DEFAULT NULL,
+  `NoofCopy` bigint(20) DEFAULT NULL,
   `Price` double DEFAULT NULL,
-  `RackNoId` int NOT NULL DEFAULT '0',
-  `CheckCD` int NOT NULL DEFAULT '0',
-  `ReferenceBook` int NOT NULL DEFAULT '0',
+  `RackNoId` int(11) NOT NULL DEFAULT '0',
+  `CheckCD` int(11) NOT NULL DEFAULT '0',
+  `ReferenceBook` int(11) NOT NULL DEFAULT '0',
   PRIMARY KEY (`BookNo`)
-) ENGINE=MyISAM AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=5 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -671,15 +671,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `cohortdetails`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `cohortdetails` (
-  `CohortID` bigint NOT NULL AUTO_INCREMENT,
+  `CohortID` bigint(20) NOT NULL AUTO_INCREMENT,
   `Intake` varchar(100) NOT NULL DEFAULT '0',
   `StartDate` date DEFAULT NULL,
   `ExtensionDate1` date DEFAULT NULL,
   `ExtensionDate2` date DEFAULT NULL,
   PRIMARY KEY (`CohortID`,`Intake`)
-) ENGINE=MyISAM AUTO_INCREMENT=47 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=47 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -698,22 +698,22 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `collegedetails`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `collegedetails` (
-  `Collegeid` bigint NOT NULL AUTO_INCREMENT,
+  `Collegeid` bigint(20) NOT NULL AUTO_INCREMENT,
   `Collegename` varchar(100) NOT NULL DEFAULT '',
   `Collegelogo` text,
   `Templatedesign` text,
   `Letterheaddimensions` text NOT NULL,
   `Location` varchar(200) DEFAULT NULL,
   `Address` varchar(200) DEFAULT NULL,
-  `CountryID` int DEFAULT NULL,
+  `CountryID` int(11) DEFAULT NULL,
   `faxno` decimal(20,0) DEFAULT NULL,
   `phoneno` varchar(20) NOT NULL DEFAULT '0',
   `email` varchar(100) NOT NULL DEFAULT '',
   `website` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`Collegeid`)
-) ENGINE=MyISAM AUTO_INCREMENT=207 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=207 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -732,13 +732,13 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `countdetails`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `countdetails` (
   `intake` varchar(40) NOT NULL DEFAULT '',
-  `application` int DEFAULT '0',
-  `student` int DEFAULT '0',
-  `staff` int NOT NULL DEFAULT '0'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+  `application` int(11) DEFAULT '0',
+  `student` int(11) DEFAULT '0',
+  `staff` int(11) NOT NULL DEFAULT '0'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -757,15 +757,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `countrydepositdetails`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `countrydepositdetails` (
-  `CountryDepositDetailsId` int NOT NULL AUTO_INCREMENT,
-  `CountryId` int NOT NULL DEFAULT '0',
-  `CourseId` int NOT NULL DEFAULT '0',
+  `CountryDepositDetailsId` int(11) NOT NULL AUTO_INCREMENT,
+  `CountryId` int(11) NOT NULL DEFAULT '0',
+  `CourseId` int(11) NOT NULL DEFAULT '0',
   `Deposit` double DEFAULT NULL,
   `Fees` double DEFAULT NULL,
   PRIMARY KEY (`CountryDepositDetailsId`)
-) ENGINE=MyISAM AUTO_INCREMENT=54 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=54 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -784,14 +784,14 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `countrydetails`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `countrydetails` (
-  `CountryId` bigint NOT NULL AUTO_INCREMENT,
+  `CountryId` bigint(20) NOT NULL AUTO_INCREMENT,
   `Countrycode` varchar(5) NOT NULL DEFAULT '',
   `CountryName` varchar(50) DEFAULT NULL,
   `Nationality` varchar(50) NOT NULL DEFAULT '',
   PRIMARY KEY (`CountryId`)
-) ENGINE=MyISAM AUTO_INCREMENT=42 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=42 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -810,26 +810,32 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `coursedetails`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `coursedetails` (
-  `CourseId` bigint NOT NULL AUTO_INCREMENT,
+  `CourseId` bigint(20) NOT NULL AUTO_INCREMENT,
   `CourseCode` varchar(10) NOT NULL DEFAULT '',
   `CourseName` varchar(50) DEFAULT NULL,
   `CourseDuration` varchar(10) NOT NULL DEFAULT '0',
   `ModeOfCourse` varchar(50) NOT NULL DEFAULT '0',
-  `UniversityId` int NOT NULL DEFAULT '0',
-  `MarkSchemeId` int NOT NULL DEFAULT '0',
+  `UniversityId` int(11) NOT NULL DEFAULT '0',
+  `MarkSchemeId` int(11) NOT NULL DEFAULT '0',
   `Scholarship` varchar(50) DEFAULT NULL,
   `DefaultDeposit` double DEFAULT NULL,
   `DefaultFees` double DEFAULT NULL,
-  `NoOfSubjects` int DEFAULT NULL,
-  `LevelOfTheCourse` varchar(50) DEFAULT NULL,
-  `MaximumInstalments` int DEFAULT NULL,
-  `NoOfTerms` int NOT NULL DEFAULT '0',
-  `experience` tinyint NOT NULL DEFAULT '0',
+  `NoOfSubjects` int(11) DEFAULT NULL,
+  `LevelOfTheCourse` int(11) DEFAULT NULL,
+  `MaximumInstalments` int(11) DEFAULT NULL,
+  `NoOfTerms` int(11) NOT NULL DEFAULT '0',
+  `experience` tinyint(4) NOT NULL DEFAULT '0',
+  `ScholarshipAmount` int(10) DEFAULT '0',
+  `EctsScheme` bit(1) DEFAULT b'0',
+  `TotalCredits` int(3) DEFAULT '0',
+  `ExpApplicant` bit(1) DEFAULT b'0',
+  `NoYears` int(2) DEFAULT '0',
+  `MinAge` int(2) DEFAULT '0',
   PRIMARY KEY (`CourseId`),
   KEY `UniversityId` (`UniversityId`)
-) ENGINE=MyISAM AUTO_INCREMENT=97 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=97 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -838,7 +844,7 @@ CREATE TABLE `coursedetails` (
 
 LOCK TABLES `coursedetails` WRITE;
 /*!40000 ALTER TABLE `coursedetails` DISABLE KEYS */;
-INSERT INTO `coursedetails` VALUES (44,'EEE','Electricals And Electronics','35 Months','Part Time',1,69,'No',35435,67,34,'Level1',88,8,0),(45,'MECH','Mechanical Engineering','4 Years','Part Time',96,55,'Yes',100,450,4,'Level1',4,8,0),(74,'ECE','Electronics And Communication Engineering','34 Months','Full Time',96,55,'Yes',3000,4.7,2,'Level1',2,8,0),(71,'MCA','Master of Computer Applicaion','2 Years','Part Time',6,70,'Yes',450000,20000,45,'Level2',6,6,1),(52,'IT','Information Technology','36 Months','Part Time',6,68,'Yes',30000,23,2,'Level2',30000,8,0),(83,'MSESE','Software Engineering','4 Years','Full Time',96,0,'Yes',90000,9000,89,'Level3',76,5,1),(94,'BECSE','Computer Science And Engineering','4 Years','Part Time',99,69,'Yes',100000,10,50,'Level3',10,10,1),(95,'MBA','Master Of Bussiness Administration','2 Years','Full Time',1,68,'Yes',2305,5000,23,'Level4',5,4,0),(96,'NAT','Aeronautical Engineering','23 Months','Full Time',1,1,'Yes',35000,3000,35,'Level5',3,8,1);
+INSERT INTO `coursedetails` VALUES (44,'EEE','Electricals And Electronics','35 Months','Part Time',1,69,'No',35435,67,34,7,88,8,0,0,_binary '\0',0,_binary '\0',0,0),(45,'MECH','Mechanical Engineering','4 Years','Part Time',96,55,'Yes',100,450,4,7,4,8,0,0,_binary '\0',0,_binary '\0',0,0),(74,'ECE','Electronics And Communication Engineering','34 Months','Full Time',96,55,'Yes',3000,4.7,2,7,2,8,0,0,_binary '\0',0,_binary '\0',0,0),(71,'MCA','Master of Computer Applicaion','2 Years','Part Time',6,70,'Yes',450000,20000,45,7,6,6,1,0,_binary '\0',0,_binary '\0',0,0),(52,'IT','Information Technology','36 Months','Part Time',6,68,'Yes',30000,23,2,7,30000,8,0,0,_binary '\0',0,_binary '\0',0,0),(83,'MSESE','Software Engineering','4 Years','Full Time',96,0,'Yes',90000,9000,89,7,76,5,1,0,_binary '\0',0,_binary '\0',0,0),(94,'BECSE','Computer Science And Engineering','4 Years','Part Time',99,69,'Yes',100000,10,50,7,10,10,1,0,_binary '\0',0,_binary '\0',0,0),(95,'MBA','Master Of Bussiness Administration','2 Years','Full Time',1,68,'Yes',2305,5000,23,7,5,4,0,0,_binary '\0',0,_binary '\0',0,0),(96,'NAT','Aeronautical Engineering','23 Months','Full Time',1,1,'Yes',35000,3000,35,7,3,8,1,0,_binary '\0',0,_binary '\0',0,0);
 /*!40000 ALTER TABLE `coursedetails` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -848,9 +854,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `customerdetails`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `customerdetails` (
-  `recordid` bigint NOT NULL AUTO_INCREMENT,
+  `recordid` bigint(20) NOT NULL AUTO_INCREMENT,
   `customerid` varchar(50) NOT NULL DEFAULT '',
   `customername` varchar(50) DEFAULT NULL,
   `customeraddress` varchar(160) DEFAULT NULL,
@@ -863,7 +869,7 @@ CREATE TABLE `customerdetails` (
   `branchname` varchar(50) DEFAULT NULL,
   `ProductDetails` varchar(250) DEFAULT NULL,
   PRIMARY KEY (`recordid`,`customerid`)
-) ENGINE=MyISAM AUTO_INCREMENT=80 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=80 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -882,21 +888,21 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `deposit`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `deposit` (
-  `recordid` bigint NOT NULL AUTO_INCREMENT,
+  `recordid` bigint(20) NOT NULL AUTO_INCREMENT,
   `depositamount` double DEFAULT NULL,
-  `depositaccount` int DEFAULT NULL,
+  `depositaccount` int(11) DEFAULT NULL,
   `depositby` varchar(100) DEFAULT NULL,
   `reference` varchar(150) DEFAULT NULL,
   `mode` varchar(40) DEFAULT NULL,
-  `number` int DEFAULT NULL,
+  `number` int(11) DEFAULT NULL,
   `dddate` date DEFAULT NULL,
   `bankname` varchar(50) DEFAULT NULL,
   `branch` varchar(50) DEFAULT NULL,
   `ddto` varchar(150) DEFAULT NULL,
   PRIMARY KEY (`recordid`)
-) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -910,19 +916,43 @@ INSERT INTO `deposit` VALUES (1,50000,2147483647,'senthil','kumar','Cash',0,'200
 UNLOCK TABLES;
 
 --
+-- Table structure for table `designation`
+--
+
+DROP TABLE IF EXISTS `designation`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `designation` (
+  `designationname` varchar(30) DEFAULT NULL,
+  `desigid` int(11) NOT NULL AUTO_INCREMENT,
+  PRIMARY KEY (`desigid`)
+) ENGINE=MyISAM AUTO_INCREMENT=6 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `designation`
+--
+
+LOCK TABLES `designation` WRITE;
+/*!40000 ALTER TABLE `designation` DISABLE KEYS */;
+INSERT INTO `designation` VALUES ('D1',5);
+/*!40000 ALTER TABLE `designation` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `embassyaddress`
 --
 
 DROP TABLE IF EXISTS `embassyaddress`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `embassyaddress` (
-  `EmbassyAddressId` int NOT NULL AUTO_INCREMENT,
-  `CountryId` int DEFAULT NULL,
+  `EmbassyAddressId` int(11) NOT NULL AUTO_INCREMENT,
+  `CountryId` int(11) DEFAULT NULL,
   `EmbassyCode` varchar(30) NOT NULL DEFAULT '',
   `Address` varchar(250) NOT NULL DEFAULT '',
   PRIMARY KEY (`EmbassyAddressId`)
-) ENGINE=MyISAM AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=8 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -941,12 +971,12 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `examnames`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `examnames` (
   `ExamName` varchar(30) DEFAULT NULL,
-  `ExamNameId` int NOT NULL AUTO_INCREMENT,
+  `ExamNameId` int(11) NOT NULL AUTO_INCREMENT,
   PRIMARY KEY (`ExamNameId`)
-) ENGINE=MyISAM AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=5 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -965,15 +995,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `examttslot`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `examttslot` (
-  `SlotId` int NOT NULL AUTO_INCREMENT,
-  `ExamNameId` int NOT NULL DEFAULT '0',
+  `SlotId` int(11) NOT NULL AUTO_INCREMENT,
+  `ExamNameId` int(11) NOT NULL DEFAULT '0',
   `SlotName` varchar(50) DEFAULT NULL,
   `FromTime` varchar(20) DEFAULT NULL,
   `ToTime` varchar(20) DEFAULT NULL,
   PRIMARY KEY (`SlotId`)
-) ENGINE=MyISAM AUTO_INCREMENT=37 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=37 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -992,19 +1022,19 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `feb2009_level1_eee_1_eee601_vimal`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `feb2009_level1_eee_1_eee601_vimal` (
-  `RecordId` bigint NOT NULL AUTO_INCREMENT,
+  `RecordId` bigint(20) NOT NULL AUTO_INCREMENT,
   `UniversityName` varchar(50) DEFAULT NULL,
   `studentid` varchar(50) DEFAULT NULL,
   `studentname` varchar(50) DEFAULT NULL,
-  `Theory` bigint DEFAULT NULL,
-  `Practical` bigint DEFAULT NULL,
-  `Assignment` bigint DEFAULT NULL,
-  `Total` bigint DEFAULT NULL,
+  `Theory` bigint(20) DEFAULT NULL,
+  `Practical` bigint(20) DEFAULT NULL,
+  `Assignment` bigint(20) DEFAULT NULL,
+  `Total` bigint(20) DEFAULT NULL,
   `Pass` varchar(20) DEFAULT NULL,
   PRIMARY KEY (`RecordId`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1022,9 +1052,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `feb2009_level1_eee_a_3_midterm`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `feb2009_level1_eee_a_3_midterm` (
-  `ExamId` bigint NOT NULL AUTO_INCREMENT,
+  `ExamId` bigint(20) NOT NULL AUTO_INCREMENT,
   `Section` varchar(5) DEFAULT NULL,
   `TermNo` varchar(50) DEFAULT NULL,
   `NameOfTheExam` varchar(50) DEFAULT NULL,
@@ -1033,7 +1063,7 @@ CREATE TABLE `feb2009_level1_eee_a_3_midterm` (
   `SlotName` varchar(50) DEFAULT NULL,
   `Arrear` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`ExamId`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1051,9 +1081,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `firstyear_be_aug2008_a`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `firstyear_be_aug2008_a` (
-  `timetableid` bigint NOT NULL AUTO_INCREMENT,
+  `timetableid` bigint(20) NOT NULL AUTO_INCREMENT,
   `timetablename` varchar(50) DEFAULT NULL,
   `coursecode` varchar(50) DEFAULT NULL,
   `term` varchar(50) DEFAULT NULL,
@@ -1065,7 +1095,7 @@ CREATE TABLE `firstyear_be_aug2008_a` (
   `staff` varchar(50) DEFAULT NULL,
   `roomno` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`timetableid`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1083,9 +1113,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `firstyear_sci14_aug2008_b`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `firstyear_sci14_aug2008_b` (
-  `timetableid` bigint NOT NULL AUTO_INCREMENT,
+  `timetableid` bigint(20) NOT NULL AUTO_INCREMENT,
   `timetablename` varchar(50) DEFAULT NULL,
   `coursecode` varchar(50) DEFAULT NULL,
   `term` varchar(50) DEFAULT NULL,
@@ -1096,7 +1126,7 @@ CREATE TABLE `firstyear_sci14_aug2008_b` (
   `staff` varchar(50) DEFAULT NULL,
   `roomno` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`timetableid`)
-) ENGINE=MyISAM AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=14 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1115,9 +1145,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `firstyearsci14aug2008b`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `firstyearsci14aug2008b` (
-  `timetableid` bigint NOT NULL AUTO_INCREMENT,
+  `timetableid` bigint(20) NOT NULL AUTO_INCREMENT,
   `timetablename` varchar(50) DEFAULT NULL,
   `coursecode` varchar(50) DEFAULT NULL,
   `term` varchar(50) DEFAULT NULL,
@@ -1128,7 +1158,7 @@ CREATE TABLE `firstyearsci14aug2008b` (
   `staff` varchar(50) DEFAULT NULL,
   `roomno` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`timetableid`)
-) ENGINE=MyISAM AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=10 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1142,21 +1172,49 @@ INSERT INTO `firstyearsci14aug2008b` VALUES (1,'firstyear','sci14','Aug2008','1'
 UNLOCK TABLES;
 
 --
+-- Table structure for table `gradeschemedetails`
+--
+
+DROP TABLE IF EXISTS `gradeschemedetails`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `gradeschemedetails` (
+  `gradeschemeid` int(11) NOT NULL AUTO_INCREMENT,
+  `awardingbody` int(11) DEFAULT NULL,
+  `lowerlimit` int(11) DEFAULT NULL,
+  `symbol` varchar(20) DEFAULT NULL,
+  `upperlimit` int(11) DEFAULT NULL,
+  `grade` varchar(10) DEFAULT NULL,
+  PRIMARY KEY (`gradeschemeid`)
+) ENGINE=MyISAM AUTO_INCREMENT=8 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `gradeschemedetails`
+--
+
+LOCK TABLES `gradeschemedetails` WRITE;
+/*!40000 ALTER TABLE `gradeschemedetails` DISABLE KEYS */;
+INSERT INTO `gradeschemedetails` VALUES (7,124,1,'LessThan',10,'E');
+/*!40000 ALTER TABLE `gradeschemedetails` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `icici101`
 --
 
 DROP TABLE IF EXISTS `icici101`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `icici101` (
-  `recordid` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `recordid` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `crdr` varchar(50) DEFAULT NULL,
   `remarks` varchar(200) DEFAULT NULL,
   `currentdate` date DEFAULT NULL,
   `amount` double DEFAULT NULL,
   `balance` double DEFAULT NULL,
   PRIMARY KEY (`recordid`)
-) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1175,16 +1233,16 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `icici_pro6022`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `icici_pro6022` (
-  `recordid` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `recordid` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `crdr` varchar(50) DEFAULT NULL,
   `remarks` varchar(200) DEFAULT NULL,
   `currentdate` date DEFAULT NULL,
   `amount` double DEFAULT NULL,
   `balance` double DEFAULT NULL,
   PRIMARY KEY (`recordid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1202,14 +1260,14 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `infrastructuredetails`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `infrastructuredetails` (
-  `HallIId` bigint NOT NULL AUTO_INCREMENT,
+  `HallIId` bigint(20) NOT NULL AUTO_INCREMENT,
   `HallName` varchar(50) DEFAULT NULL,
-  `HallCapacity` int DEFAULT NULL,
-  `ComputerFacility` int DEFAULT NULL,
+  `HallCapacity` int(11) DEFAULT NULL,
+  `ComputerFacility` int(11) DEFAULT NULL,
   PRIMARY KEY (`HallIId`)
-) ENGINE=MyISAM AUTO_INCREMENT=54 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=54 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1228,9 +1286,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `karthik_be_may2008_a`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `karthik_be_may2008_a` (
-  `timetableid` bigint NOT NULL AUTO_INCREMENT,
+  `timetableid` bigint(20) NOT NULL AUTO_INCREMENT,
   `timetablename` varchar(50) DEFAULT NULL,
   `coursecode` varchar(50) DEFAULT NULL,
   `term` varchar(50) DEFAULT NULL,
@@ -1242,7 +1300,7 @@ CREATE TABLE `karthik_be_may2008_a` (
   `staff` varchar(50) DEFAULT NULL,
   `roomno` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`timetableid`)
-) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1261,9 +1319,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `khus_sci14_aug2008_b`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `khus_sci14_aug2008_b` (
-  `timetableid` bigint NOT NULL AUTO_INCREMENT,
+  `timetableid` bigint(20) NOT NULL AUTO_INCREMENT,
   `timetablename` varchar(50) DEFAULT NULL,
   `coursecode` varchar(50) DEFAULT NULL,
   `term` varchar(50) DEFAULT NULL,
@@ -1275,7 +1333,7 @@ CREATE TABLE `khus_sci14_aug2008_b` (
   `staff` varchar(50) DEFAULT NULL,
   `roomno` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`timetableid`)
-) ENGINE=MyISAM AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=3 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1294,19 +1352,19 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `leavemaster`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `leavemaster` (
-  `LeaveId` bigint NOT NULL AUTO_INCREMENT,
+  `LeaveId` bigint(20) NOT NULL AUTO_INCREMENT,
   `TypeofLeave` varchar(50) DEFAULT NULL,
   `Intake` varchar(50) DEFAULT NULL,
   `Course` varchar(50) DEFAULT NULL,
   `Section` char(1) DEFAULT NULL,
   `Date1` date DEFAULT NULL,
   `Date2` date DEFAULT NULL,
-  `Slot` tinyint DEFAULT NULL,
+  `Slot` tinyint(4) DEFAULT NULL,
   `LeaveReason` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`LeaveId`)
-) ENGINE=InnoDB AUTO_INCREMENT=25 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=25 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1320,16 +1378,40 @@ INSERT INTO `leavemaster` VALUES (9,'General','May2008','be','B','2008-04-28','2
 UNLOCK TABLES;
 
 --
+-- Table structure for table `levelmaster`
+--
+
+DROP TABLE IF EXISTS `levelmaster`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `levelmaster` (
+  `recordid` int(11) NOT NULL AUTO_INCREMENT,
+  `levelname` varchar(30) DEFAULT NULL,
+  PRIMARY KEY (`recordid`)
+) ENGINE=MyISAM AUTO_INCREMENT=8 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `levelmaster`
+--
+
+LOCK TABLES `levelmaster` WRITE;
+/*!40000 ALTER TABLE `levelmaster` DISABLE KEYS */;
+INSERT INTO `levelmaster` VALUES (7,'L1');
+/*!40000 ALTER TABLE `levelmaster` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `markschemedetails`
 --
 
 DROP TABLE IF EXISTS `markschemedetails`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `markschemedetails` (
-  `MarkSchemeId` int NOT NULL AUTO_INCREMENT,
+  `MarkSchemeId` int(11) NOT NULL AUTO_INCREMENT,
   `MarkSchemeName` varchar(50) DEFAULT NULL,
-  `MarkSchemeCycleNo` bigint DEFAULT NULL,
+  `MarkSchemeCycleNo` bigint(20) DEFAULT NULL,
   `Upperlimit1` float DEFAULT NULL,
   `Symbol1` varchar(30) DEFAULT NULL,
   `Lowerlimit1` float DEFAULT NULL,
@@ -1411,7 +1493,7 @@ CREATE TABLE `markschemedetails` (
   `Lowerlimit20` float DEFAULT NULL,
   `Grade20` varchar(5) DEFAULT NULL,
   PRIMARY KEY (`MarkSchemeId`)
-) ENGINE=MyISAM AUTO_INCREMENT=83 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=83 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1430,12 +1512,12 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `menumaster`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `menumaster` (
-  `MenuId` int NOT NULL AUTO_INCREMENT,
+  `MenuId` int(11) NOT NULL AUTO_INCREMENT,
   `MenuName` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`MenuId`)
-) ENGINE=MyISAM AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=9 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1454,12 +1536,12 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `menurights`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `menurights` (
-  `UserId` int DEFAULT NULL,
+  `UserId` int(11) DEFAULT NULL,
   `UserType` varchar(50) DEFAULT NULL,
-  `MenuId` int DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+  `MenuId` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1478,9 +1560,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `omkar_be_may2009_a`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `omkar_be_may2009_a` (
-  `timetableid` bigint NOT NULL AUTO_INCREMENT,
+  `timetableid` bigint(20) NOT NULL AUTO_INCREMENT,
   `timetablename` varchar(50) DEFAULT NULL,
   `coursecode` varchar(50) DEFAULT NULL,
   `term` varchar(50) DEFAULT NULL,
@@ -1492,7 +1574,7 @@ CREATE TABLE `omkar_be_may2009_a` (
   `staff` varchar(50) DEFAULT NULL,
   `roomno` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`timetableid`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1510,9 +1592,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `omkarbemay2009a`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `omkarbemay2009a` (
-  `timetableid` bigint NOT NULL AUTO_INCREMENT,
+  `timetableid` bigint(20) NOT NULL AUTO_INCREMENT,
   `timetablename` varchar(50) DEFAULT NULL,
   `coursecode` varchar(50) DEFAULT NULL,
   `term` varchar(50) DEFAULT NULL,
@@ -1523,7 +1605,7 @@ CREATE TABLE `omkarbemay2009a` (
   `staff` varchar(50) DEFAULT NULL,
   `roomno` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`timetableid`)
-) ENGINE=MyISAM AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=7 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1542,21 +1624,21 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `paymentdetails`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `paymentdetails` (
-  `recordid` bigint NOT NULL AUTO_INCREMENT,
+  `recordid` bigint(20) NOT NULL AUTO_INCREMENT,
   `amount` double DEFAULT NULL,
   `accountnumber` varchar(50) DEFAULT NULL,
   `description` varchar(70) DEFAULT NULL,
   `paymode` varchar(50) DEFAULT NULL,
-  `cdnumber` int DEFAULT NULL,
+  `cdnumber` int(11) DEFAULT NULL,
   `cddate` date DEFAULT NULL,
   `bankname` varchar(50) DEFAULT NULL,
   `branch` varchar(50) DEFAULT NULL,
   `towhom` varchar(50) DEFAULT NULL,
   `done` varchar(6) DEFAULT NULL,
   PRIMARY KEY (`recordid`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1575,11 +1657,11 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `paythis`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `paythis` (
-  `recordid` bigint DEFAULT NULL,
+  `recordid` bigint(20) DEFAULT NULL,
   `onoff` varchar(10) DEFAULT NULL
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1598,13 +1680,13 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `persondetails`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `persondetails` (
-  `recordid` bigint NOT NULL AUTO_INCREMENT,
+  `recordid` bigint(20) NOT NULL AUTO_INCREMENT,
   `personid` varchar(50) DEFAULT NULL,
   `personname` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`recordid`)
-) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1623,17 +1705,17 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `pettycash`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `pettycash` (
-  `recordid` bigint NOT NULL AUTO_INCREMENT,
+  `recordid` bigint(20) NOT NULL AUTO_INCREMENT,
   `persionid` varchar(50) NOT NULL DEFAULT '',
   `personname` varchar(30) DEFAULT NULL,
-  `accountnumber` int DEFAULT NULL,
+  `accountnumber` int(11) DEFAULT NULL,
   `pettyamount` double DEFAULT NULL,
   `pettydate` date DEFAULT NULL,
   `pettycarry` double DEFAULT NULL,
   PRIMARY KEY (`recordid`,`persionid`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1652,12 +1734,12 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `publicationdetails`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `publicationdetails` (
-  `PublicationNameId` int NOT NULL AUTO_INCREMENT,
+  `PublicationNameId` int(11) NOT NULL AUTO_INCREMENT,
   `PublicationName` varchar(100) NOT NULL DEFAULT '',
   PRIMARY KEY (`PublicationNameId`)
-) ENGINE=MyISAM AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=6 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1676,9 +1758,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `purchase`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `purchase` (
-  `recordid` bigint NOT NULL AUTO_INCREMENT,
+  `recordid` bigint(20) NOT NULL AUTO_INCREMENT,
   `invoicenumber` varchar(50) DEFAULT NULL,
   `customerid` varchar(50) DEFAULT NULL,
   `customername` varchar(80) DEFAULT NULL,
@@ -1687,7 +1769,7 @@ CREATE TABLE `purchase` (
   `paidamount` double NOT NULL DEFAULT '0',
   `paydate` date DEFAULT NULL,
   PRIMARY KEY (`recordid`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1706,13 +1788,13 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `rack`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `rack` (
-  `RackId` int NOT NULL AUTO_INCREMENT,
+  `RackId` int(11) NOT NULL AUTO_INCREMENT,
   `RackNo` varchar(20) NOT NULL DEFAULT '',
-  `NoofBooks` int NOT NULL DEFAULT '0',
+  `NoofBooks` int(11) NOT NULL DEFAULT '0',
   PRIMARY KEY (`RackId`)
-) ENGINE=MyISAM AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=6 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1731,17 +1813,17 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `random`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `random` (
-  `sno` bigint NOT NULL AUTO_INCREMENT,
-  `recordid` int DEFAULT NULL,
+  `sno` bigint(20) NOT NULL AUTO_INCREMENT,
+  `recordid` int(11) DEFAULT NULL,
   `invoicenumber` varchar(30) DEFAULT NULL,
-  `whichdue` int DEFAULT NULL,
+  `whichdue` int(11) DEFAULT NULL,
   `dueamount` double DEFAULT NULL,
   `ckbx` varchar(5) DEFAULT NULL,
-  `accountnumber` int DEFAULT NULL,
+  `accountnumber` int(11) DEFAULT NULL,
   PRIMARY KEY (`sno`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1759,21 +1841,21 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `refund`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `refund` (
-  `recordid` bigint NOT NULL AUTO_INCREMENT,
+  `recordid` bigint(20) NOT NULL AUTO_INCREMENT,
   `studentid` varchar(80) NOT NULL DEFAULT '',
   `paidamount` double DEFAULT NULL,
   `refundamount` double DEFAULT NULL,
-  `accountnumber` bigint DEFAULT NULL,
+  `accountnumber` bigint(20) DEFAULT NULL,
   `mode` varchar(50) DEFAULT NULL,
-  `cdnumber` int DEFAULT '0',
+  `cdnumber` int(11) DEFAULT '0',
   `dddate` date DEFAULT NULL,
   `bankname` varchar(50) DEFAULT NULL,
   `branch` varchar(50) DEFAULT NULL,
   `towhom` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`recordid`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1792,13 +1874,13 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `registrationfeesdetails`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `registrationfeesdetails` (
-  `RegistrationFeesId` bigint NOT NULL AUTO_INCREMENT,
-  `RegistrationFees` bigint NOT NULL DEFAULT '0',
-  `LibraryFine` bigint DEFAULT NULL,
+  `RegistrationFeesId` bigint(20) NOT NULL AUTO_INCREMENT,
+  `RegistrationFees` bigint(20) NOT NULL DEFAULT '0',
+  `LibraryFine` bigint(20) DEFAULT NULL,
   PRIMARY KEY (`RegistrationFeesId`)
-) ENGINE=MyISAM AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=3 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1817,20 +1899,20 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `salary`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `salary` (
-  `recordid` bigint NOT NULL AUTO_INCREMENT,
+  `recordid` bigint(20) NOT NULL AUTO_INCREMENT,
   `salarymonth` varchar(30) DEFAULT NULL,
-  `accountnumber` int DEFAULT NULL,
+  `accountnumber` int(11) DEFAULT NULL,
   `salarytotal` double DEFAULT NULL,
   `mode` varchar(20) DEFAULT NULL,
-  `cdnumber` int DEFAULT NULL,
+  `cdnumber` int(11) DEFAULT NULL,
   `cdbankname` varchar(50) DEFAULT NULL,
   `cdbranch` varchar(50) DEFAULT NULL,
   `cddate` date DEFAULT NULL,
   `cdto` varchar(150) DEFAULT NULL,
   PRIMARY KEY (`recordid`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1849,16 +1931,16 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `sbnm1515`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `sbnm1515` (
-  `recordid` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `recordid` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `crdr` varchar(50) DEFAULT NULL,
   `remarks` varchar(200) DEFAULT NULL,
   `currentdate` date DEFAULT NULL,
   `amount` double DEFAULT NULL,
   `balance` double DEFAULT NULL,
   PRIMARY KEY (`recordid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1876,12 +1958,12 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `screenmaster`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `screenmaster` (
-  `ScreenId` bigint NOT NULL AUTO_INCREMENT,
+  `ScreenId` bigint(20) NOT NULL AUTO_INCREMENT,
   `ScreenName` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`ScreenId`)
-) ENGINE=MyISAM AUTO_INCREMENT=31 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=31 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1900,12 +1982,12 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `screenrights`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `screenrights` (
-  `UserId` int DEFAULT NULL,
+  `UserId` int(11) DEFAULT NULL,
   `UserType` varchar(50) DEFAULT NULL,
-  `ScreenId` int DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+  `ScreenId` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1924,15 +2006,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `sectionmaster`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `sectionmaster` (
-  `SectionId` int NOT NULL AUTO_INCREMENT,
+  `SectionId` int(11) NOT NULL AUTO_INCREMENT,
   `Intake` varchar(50) DEFAULT NULL,
   `CourseCode` varchar(50) DEFAULT NULL,
   `LevelOfCourse` varchar(50) DEFAULT NULL,
   `Section` varchar(10) DEFAULT NULL,
   PRIMARY KEY (`SectionId`)
-) ENGINE=MyISAM AUTO_INCREMENT=76 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=76 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1951,12 +2033,12 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `slotrepeat`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `slotrepeat` (
-  `week` int NOT NULL DEFAULT '0',
-  `boolean` tinyint NOT NULL DEFAULT '0',
+  `week` int(11) NOT NULL DEFAULT '0',
+  `boolean` tinyint(4) NOT NULL DEFAULT '0',
   PRIMARY KEY (`week`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1975,9 +2057,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `srini_eee_aug2008_a`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `srini_eee_aug2008_a` (
-  `timetableid` bigint NOT NULL AUTO_INCREMENT,
+  `timetableid` bigint(20) NOT NULL AUTO_INCREMENT,
   `timetablename` varchar(50) DEFAULT NULL,
   `coursecode` varchar(50) DEFAULT NULL,
   `term` varchar(50) DEFAULT NULL,
@@ -1989,7 +2071,7 @@ CREATE TABLE `srini_eee_aug2008_a` (
   `staff` varchar(50) DEFAULT NULL,
   `roomno` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`timetableid`)
-) ENGINE=MyISAM AUTO_INCREMENT=34 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=34 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2008,9 +2090,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `srini_mech_aug2008_a`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `srini_mech_aug2008_a` (
-  `timetableid` bigint NOT NULL AUTO_INCREMENT,
+  `timetableid` bigint(20) NOT NULL AUTO_INCREMENT,
   `timetablename` varchar(50) DEFAULT NULL,
   `coursecode` varchar(50) DEFAULT NULL,
   `term` varchar(50) DEFAULT NULL,
@@ -2022,7 +2104,7 @@ CREATE TABLE `srini_mech_aug2008_a` (
   `staff` varchar(50) DEFAULT NULL,
   `roomno` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`timetableid`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2040,9 +2122,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `srini_mech_aug2008_b`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `srini_mech_aug2008_b` (
-  `timetableid` bigint NOT NULL AUTO_INCREMENT,
+  `timetableid` bigint(20) NOT NULL AUTO_INCREMENT,
   `timetablename` varchar(50) DEFAULT NULL,
   `coursecode` varchar(50) DEFAULT NULL,
   `term` varchar(50) DEFAULT NULL,
@@ -2054,7 +2136,7 @@ CREATE TABLE `srini_mech_aug2008_b` (
   `staff` varchar(50) DEFAULT NULL,
   `roomno` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`timetableid`)
-) ENGINE=MyISAM AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=8 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2073,9 +2155,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `srinimca02may2008a`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `srinimca02may2008a` (
-  `timetableid` bigint NOT NULL AUTO_INCREMENT,
+  `timetableid` bigint(20) NOT NULL AUTO_INCREMENT,
   `timetablename` varchar(50) DEFAULT NULL,
   `coursecode` varchar(50) DEFAULT NULL,
   `term` varchar(50) DEFAULT NULL,
@@ -2086,7 +2168,7 @@ CREATE TABLE `srinimca02may2008a` (
   `staff` varchar(50) DEFAULT NULL,
   `roomno` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`timetableid`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2104,9 +2186,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `staffattendence`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `staffattendence` (
-  `attendenceid` int NOT NULL AUTO_INCREMENT,
+  `attendenceid` int(11) NOT NULL AUTO_INCREMENT,
   `staffid` varchar(50) DEFAULT NULL,
   `department` varchar(50) DEFAULT NULL,
   `attendancedate` date DEFAULT NULL,
@@ -2114,7 +2196,7 @@ CREATE TABLE `staffattendence` (
   `reason` varchar(50) NOT NULL DEFAULT '',
   `present` text,
   PRIMARY KEY (`attendenceid`)
-) ENGINE=MyISAM AUTO_INCREMENT=53 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=53 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2133,17 +2215,17 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `staffattendencemark`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `staffattendencemark` (
-  `attendenceid` int NOT NULL AUTO_INCREMENT,
-  `staffinformationid` int DEFAULT NULL,
+  `attendenceid` int(11) NOT NULL AUTO_INCREMENT,
+  `staffinformationid` int(11) DEFAULT NULL,
   `coursecode` varchar(50) DEFAULT NULL,
   `present` varchar(200) DEFAULT NULL,
   `absent` varchar(200) DEFAULT NULL,
   `leavereason` text NOT NULL,
   `date` date DEFAULT NULL,
   PRIMARY KEY (`attendenceid`)
-) ENGINE=MyISAM AUTO_INCREMENT=75 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=75 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2162,15 +2244,15 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `staffavailabilitytimetable`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `staffavailabilitytimetable` (
-  `staffavailabilityid` bigint NOT NULL AUTO_INCREMENT,
+  `staffavailabilityid` bigint(20) NOT NULL AUTO_INCREMENT,
   `staffid` varchar(35) NOT NULL DEFAULT '',
   `coursecode` varchar(25) DEFAULT NULL,
   `subjectcode` varchar(25) DEFAULT NULL,
   `availability` varchar(20) DEFAULT NULL,
   PRIMARY KEY (`staffavailabilityid`)
-) ENGINE=MyISAM AUTO_INCREMENT=368 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=368 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2189,16 +2271,16 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `staffpersonalinformation`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `staffpersonalinformation` (
-  `staffinformationid` bigint NOT NULL AUTO_INCREMENT,
+  `staffinformationid` bigint(20) NOT NULL AUTO_INCREMENT,
   `staffid` varchar(50) NOT NULL DEFAULT '',
   `name` varchar(50) DEFAULT NULL,
   `designation` varchar(50) DEFAULT NULL,
   `typeofjob` varchar(50) DEFAULT NULL,
   `gender` varchar(50) DEFAULT NULL,
   `boodgroup` varchar(50) DEFAULT NULL,
-  `age` int DEFAULT NULL,
+  `age` int(11) DEFAULT NULL,
   `maritalstatus` varchar(50) DEFAULT NULL,
   `dateofbirth` date DEFAULT NULL,
   `dateofjoining` date DEFAULT NULL,
@@ -2215,30 +2297,30 @@ CREATE TABLE `staffpersonalinformation` (
   `institutename` varchar(100) DEFAULT NULL,
   `universityname` varchar(100) DEFAULT NULL,
   `duration` varchar(10) DEFAULT NULL,
-  `percentage` bigint DEFAULT NULL,
+  `percentage` bigint(20) DEFAULT NULL,
   `degree1` varchar(50) DEFAULT NULL,
   `specification1` varchar(100) DEFAULT NULL,
   `institutename1` varchar(50) DEFAULT NULL,
   `universityname1` varchar(50) DEFAULT NULL,
   `duration1` varchar(10) DEFAULT NULL,
-  `percentage1` bigint DEFAULT NULL,
+  `percentage1` bigint(20) DEFAULT NULL,
   `compname` varchar(50) NOT NULL DEFAULT '',
   `subject` varchar(50) DEFAULT NULL,
   `compdesignation` varchar(50) DEFAULT NULL,
-  `years` tinyint DEFAULT NULL,
+  `years` tinyint(4) DEFAULT NULL,
   `rewards` varchar(50) DEFAULT NULL,
   `reference` varchar(50) DEFAULT NULL,
   `address` varchar(50) DEFAULT NULL,
   `compname1` varchar(50) DEFAULT NULL,
   `subject1` varchar(30) DEFAULT NULL,
   `compdesignation1` varchar(50) DEFAULT NULL,
-  `years1` tinyint DEFAULT NULL,
+  `years1` tinyint(4) DEFAULT NULL,
   `rewards1` varchar(50) DEFAULT NULL,
   `reference1` varchar(50) DEFAULT NULL,
   `address1` varchar(50) DEFAULT NULL,
   `department` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`staffinformationid`,`staffid`)
-) ENGINE=MyISAM AUTO_INCREMENT=242 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=242 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2257,7 +2339,7 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `staffqualificationdetails`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `staffqualificationdetails` (
   `degree` varchar(50) DEFAULT NULL,
   `staffid` varchar(20) NOT NULL DEFAULT '',
@@ -2265,28 +2347,28 @@ CREATE TABLE `staffqualificationdetails` (
   `institutename` varchar(100) DEFAULT NULL,
   `universityname` varchar(100) DEFAULT NULL,
   `duration` varchar(50) NOT NULL DEFAULT '',
-  `percentage` bigint DEFAULT NULL,
+  `percentage` bigint(20) DEFAULT NULL,
   `degree1` varchar(50) DEFAULT NULL,
   `specification1` varchar(100) DEFAULT NULL,
   `institutename1` varchar(100) DEFAULT NULL,
   `universityname1` varchar(100) DEFAULT NULL,
   `duration1` varchar(50) NOT NULL DEFAULT '',
-  `percentage1` bigint DEFAULT NULL,
+  `percentage1` bigint(20) DEFAULT NULL,
   `name` varchar(50) NOT NULL DEFAULT '',
   `subject` varchar(50) NOT NULL DEFAULT '',
   `designation` varchar(50) NOT NULL DEFAULT '',
-  `years` tinyint NOT NULL DEFAULT '0',
+  `years` tinyint(4) NOT NULL DEFAULT '0',
   `rewards` varchar(50) NOT NULL DEFAULT '',
   `reference` varchar(50) NOT NULL DEFAULT '',
   `address` varchar(50) NOT NULL DEFAULT '',
   `name1` varchar(50) NOT NULL DEFAULT '',
   `subject1` varchar(50) NOT NULL DEFAULT '',
   `designation1` varchar(50) NOT NULL DEFAULT '',
-  `years1` tinyint NOT NULL DEFAULT '0',
+  `years1` tinyint(4) NOT NULL DEFAULT '0',
   `rewards1` varchar(50) NOT NULL DEFAULT '',
   `reference1` varchar(50) NOT NULL DEFAULT '',
   `address1` varchar(50) NOT NULL DEFAULT ''
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2305,16 +2387,16 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `stand1000`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `stand1000` (
-  `recordid` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `recordid` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `crdr` varchar(50) DEFAULT NULL,
   `remarks` varchar(200) DEFAULT NULL,
   `currentdate` date DEFAULT NULL,
   `amount` double DEFAULT NULL,
   `balance` double DEFAULT NULL,
   PRIMARY KEY (`recordid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2332,9 +2414,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `studattendencemark`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `studattendencemark` (
-  `attendenceid` int NOT NULL AUTO_INCREMENT,
+  `attendenceid` int(11) NOT NULL AUTO_INCREMENT,
   `intake` text NOT NULL,
   `coursecode` varchar(50) NOT NULL DEFAULT '',
   `present` text NOT NULL,
@@ -2344,7 +2426,7 @@ CREATE TABLE `studattendencemark` (
   `subjectcode` varchar(50) DEFAULT NULL,
   `section` varchar(10) DEFAULT NULL,
   PRIMARY KEY (`attendenceid`)
-) ENGINE=MyISAM AUTO_INCREMENT=66 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=66 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2363,9 +2445,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `student`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `student` (
-  `recordid` bigint NOT NULL AUTO_INCREMENT,
+  `recordid` bigint(20) NOT NULL AUTO_INCREMENT,
   `studentid` varchar(20) NOT NULL DEFAULT '',
   `studentpwd` varchar(20) DEFAULT NULL,
   `studentname` varchar(50) DEFAULT NULL,
@@ -2387,11 +2469,11 @@ CREATE TABLE `student` (
   `passportnumber` varchar(30) DEFAULT NULL,
   `course1` varchar(50) DEFAULT NULL,
   `institute1` varchar(50) DEFAULT NULL,
-  `duration1` int DEFAULT NULL,
+  `duration1` int(11) DEFAULT NULL,
   `grade1` char(2) DEFAULT NULL,
   `course2` varchar(50) DEFAULT NULL,
   `institute2` varchar(50) DEFAULT NULL,
-  `duration2` int DEFAULT NULL,
+  `duration2` int(11) DEFAULT NULL,
   `grade2` char(2) DEFAULT NULL,
   `employer1` varchar(50) DEFAULT NULL,
   `designation1` varchar(45) DEFAULT NULL,
@@ -2418,12 +2500,12 @@ CREATE TABLE `student` (
   `feepaid` double DEFAULT NULL,
   `fine` double DEFAULT NULL,
   `examfee` double DEFAULT NULL,
-  `visa` tinyint DEFAULT NULL,
-  `englishclass` tinyint DEFAULT NULL,
-  `discontinued` tinyint DEFAULT NULL,
+  `visa` tinyint(4) DEFAULT NULL,
+  `englishclass` tinyint(4) DEFAULT NULL,
+  `discontinued` tinyint(4) DEFAULT NULL,
   `agentid` varchar(15) DEFAULT NULL,
   PRIMARY KEY (`recordid`,`studentid`)
-) ENGINE=InnoDB AUTO_INCREMENT=29 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=29 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2442,9 +2524,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `studentfinanace`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `studentfinanace` (
-  `recordid` bigint NOT NULL AUTO_INCREMENT,
+  `recordid` bigint(20) NOT NULL AUTO_INCREMENT,
   `studentid` varchar(50) DEFAULT NULL,
   `registrationid` varchar(50) DEFAULT NULL,
   `studentname` varchar(50) DEFAULT NULL,
@@ -2460,7 +2542,7 @@ CREATE TABLE `studentfinanace` (
   `transferofbranch` varchar(50) DEFAULT NULL,
   `discontinued` varchar(10) DEFAULT NULL,
   PRIMARY KEY (`recordid`)
-) ENGINE=InnoDB AUTO_INCREMENT=33 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=33 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2479,16 +2561,16 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `studentsubject`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `studentsubject` (
-  `recordid` bigint NOT NULL AUTO_INCREMENT,
+  `recordid` bigint(20) NOT NULL AUTO_INCREMENT,
   `studentid` varchar(15) DEFAULT NULL,
   `subjectcode` varchar(15) DEFAULT NULL,
-  `termno` int DEFAULT NULL,
-  `mark` int DEFAULT NULL,
+  `termno` int(11) DEFAULT NULL,
+  `mark` int(11) DEFAULT NULL,
   `reason` varchar(150) DEFAULT NULL,
   PRIMARY KEY (`recordid`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2502,22 +2584,50 @@ INSERT INTO `studentsubject` VALUES (6,'Aug2008ECE58','ENG103',2,91,'ECE'),(7,'A
 UNLOCK TABLES;
 
 --
+-- Table structure for table `subjectarea`
+--
+
+DROP TABLE IF EXISTS `subjectarea`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `subjectarea` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `subjectarea` varchar(30) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=MyISAM AUTO_INCREMENT=7 DEFAULT CHARSET=utf8;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `subjectarea`
+--
+
+LOCK TABLES `subjectarea` WRITE;
+/*!40000 ALTER TABLE `subjectarea` DISABLE KEYS */;
+INSERT INTO `subjectarea` VALUES (1,'Subject Area 1'),(2,'Subject Area 2'),(3,'Subject Area 3'),(5,'Subject Area 5'),(6,'Subject Area 6');
+/*!40000 ALTER TABLE `subjectarea` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `subjectcreditdetails`
 --
 
 DROP TABLE IF EXISTS `subjectcreditdetails`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `subjectcreditdetails` (
-  `SubjectCreditId` int NOT NULL AUTO_INCREMENT,
+  `SubjectCreditId` int(11) NOT NULL AUTO_INCREMENT,
   `SubjectCode` varchar(20) NOT NULL DEFAULT '',
   `SubjectName` varchar(100) DEFAULT NULL,
-  `NormalCredit` int NOT NULL DEFAULT '0',
-  `EctsCredit` int DEFAULT NULL,
+  `NormalCredit` int(11) NOT NULL DEFAULT '0',
+  `EctsCredit` int(11) DEFAULT NULL,
   `CourseCode` varchar(10) NOT NULL DEFAULT '',
-  `TermNumber` int NOT NULL DEFAULT '0',
+  `TermNumber` int(11) NOT NULL DEFAULT '0',
+  `subjectarea` int(11) DEFAULT NULL,
+  `prerequestsubject` varchar(20) DEFAULT NULL,
+  `theoryslots` int(2) DEFAULT NULL,
+  `practicalslots` int(2) DEFAULT NULL,
   PRIMARY KEY (`SubjectCreditId`,`SubjectCode`)
-) ENGINE=MyISAM AUTO_INCREMENT=145 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=145 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2526,7 +2636,7 @@ CREATE TABLE `subjectcreditdetails` (
 
 LOCK TABLES `subjectcreditdetails` WRITE;
 /*!40000 ALTER TABLE `subjectcreditdetails` DISABLE KEYS */;
-INSERT INTO `subjectcreditdetails` VALUES (74,'EEE502','',2,10,'ECE',1),(75,'EEE503','Field Theory',4,3,'EEE',2),(76,'EEE601','Analog & Digital Electronics',45,2,'EEE',1),(77,'EEE604','Electrical Energy Systems',5,3,'EEE',6),(78,'EEE702','Power Electronics',5,3,'EEE',7),(79,'EEE703','Control Systems',5,4,'EEE',7),(80,'EEE801','Industrial Engineering',10,5,'EEE',8),(81,'EEE805','CAD/CAM',5,3,'EEE',8),(82,'ME331','Design of Machine Elements',2,4,'MECH',1),(83,'ME335','Computer Aided Design',4,23,'MECH',1),(84,'MF331','Engineering Metrology',45,2,'MECH',2),(85,'ME336','Dynamics Lab',5,0,'MECH',2),(86,'ME337','Thermal Engineering Laboratory I',5,3,'MECH',3),(87,'ME338','Computer Aided Manufacturing',5,4,'MECH',3),(88,'ME339','Design of Jigs, Fixtures and Press Tools',10,5,'MECH',4),(89,'ME340','Heat and Mass Transfer',5,3,'MECH',4),(90,'ME341','Hydraulic and Pneumatic Controls',2,4,'MECH',5),(91,'ME342','Design of Transmission Systems',4,23,'MECH',5),(92,'ME343','CAM Laboratory',45,2,'MECH',6),(93,'ME344','Thermal Engineering Laboratory II',5,0,'MECH',6),(94,'CE071','Principles of Environmental Science and Engineering',5,3,'MECH',7),(95,'GE035','Power Plant Engineering',5,4,'MECH',7),(96,'ME433','Mechatronics',10,5,'MECH',8),(97,'ME434','Microprocessor Lab',5,3,'MECH',8),(98,'ENG103','Engineering Mechanics',2,4,'ECE',1),(99,'ENG104','Engineering Graphics',4,23,'ECE',1),(100,'ENG106','Engineering Physics',45,2,'ECE',2),(101,'ENG107','Engineering Chemistry',5,0,'ECE',2),(102,'ECE302','Electrical Circuits and Network Theory',5,3,'ECE',3),(103,'ECE305','Solid State Devices',5,4,'ECE',3),(104,'ECE403','Electronic Circuits',10,5,'ECE',4),(105,'ECE405','Digital Electronics',5,3,'ECE',4),(106,'ECE503','Linear Integrated Circuits',2,4,'ECE',5),(107,'ECE504','Electromagnetic Theory',4,23,'ECE',5),(108,'ECE603','Integrated Circuit Technology',45,2,'ECE',6),(109,'ECE604','Microwave Engineering',5,0,'ECE',6),(110,'ECE702','Radiation and Propagation',5,3,'ECE',7),(111,'ECE704','Electronic Instrumentation',5,4,'ECE',7),(112,'ECE802','Modern Communication Systems',10,5,'ECE',8),(113,'ECE803','Radar and Navigation Aids',5,3,'ECE',8),(114,'MA533','Mathematical Foundations of Computer Science',2,4,'MCA',1),(115,'MC503','Data Structures',4,23,'MCA',1),(116,'MC502','Data Communication and Networking',45,2,'MCA',2),(117,'MC506','Operating System',5,0,'MCA',2),(118,'MC601','Data Base System Concepts',5,3,'MCA',3),(119,'MC605','Software Engineering',5,4,'MCA',3),(120,'MC602','Unix and Network Programming',10,5,'MCA',4),(121,'MC608','Multimedia Systems',5,3,'MCA',4),(122,'MC701','Programming in ASP .Net',2,4,'MCA',5),(123,'MC703','Distributed Date Base Systems',4,23,'MCA',5),(124,'MC705','Web Technology',45,2,'MCA',6),(125,'MC606','Advanced Java Programming',5,0,'MCA',6),(126,'C107','ENGINEERING DRAWING',2,4,'IT',1),(127,'C108','WORKSHOP PRACTICE',4,23,'IT',1),(128,'C206','ENGINEERING MECHANICS',45,2,'IT',2),(129,'IT033','Data structures & Algorithms',5,0,'IT',2),(130,'IT034','Digital Techniques',5,3,'IT',3),(131,'IT031','Discrete mathematics',5,4,'IT',3),(132,'IT041','Numerical Techniques',10,5,'IT',4),(133,'IT045','Database Management System',5,3,'IT',4),(134,'IT051','Probability Theory & its application',2,4,'IT',5),(135,'IT056','Software Engineering',4,23,'IT',5),(136,'IT061','Data Communication',45,2,'IT',6),(137,'IT062','Computer Graphics',5,0,'IT',6),(138,'IT071','Engineering Economics & Management',2,4,'IT',7),(139,'IT072','Graph Theory & Applications',4,23,'IT',7),(140,'IT081','High speed Networks',45,2,'IT',8),(141,'IT082','Distributed Computing',5,0,'IT',8),(144,'DSA','Gf',4,34,'NAT',0);
+INSERT INTO `subjectcreditdetails` VALUES (74,'EEE502','',2,10,'ECE',1,3,'ENG103',20,10),(75,'EEE503','Field Theory',4,3,'EEE',2,3,'ENG103',20,10),(76,'EEE601','Analog & Digital Electronics',45,2,'EEE',1,3,'ENG103',20,10),(77,'EEE604','Electrical Energy Systems',5,3,'EEE',6,3,'ENG103',20,10),(78,'EEE702','Power Electronics',5,3,'EEE',7,3,'ENG103',20,10),(79,'EEE703','Control Systems',5,4,'EEE',7,3,'ENG103',20,10),(80,'EEE801','Industrial Engineering',10,5,'EEE',8,3,'ENG103',20,10),(81,'EEE805','CAD/CAM',5,3,'EEE',8,3,'ENG103',20,10),(82,'ME331','Design of Machine Elements',2,4,'MECH',1,3,'ENG103',20,10),(83,'ME335','Computer Aided Design',4,23,'MECH',1,3,'ENG103',20,10),(84,'MF331','Engineering Metrology',45,2,'MECH',2,3,'ENG103',20,10),(85,'ME336','Dynamics Lab',5,0,'MECH',2,3,'ENG103',20,10),(86,'ME337','Thermal Engineering Laboratory I',5,3,'MECH',3,3,'ENG103',20,10),(87,'ME338','Computer Aided Manufacturing',5,4,'MECH',3,3,'ENG103',20,10),(88,'ME339','Design of Jigs, Fixtures and Press Tools',10,5,'MECH',4,3,'ENG103',20,10),(89,'ME340','Heat and Mass Transfer',5,3,'MECH',4,3,'ENG103',20,10),(90,'ME341','Hydraulic and Pneumatic Controls',2,4,'MECH',5,3,'ENG103',20,10),(91,'ME342','Design of Transmission Systems',4,23,'MECH',5,3,'ENG103',20,10),(92,'ME343','CAM Laboratory',45,2,'MECH',6,3,'ENG103',20,10),(93,'ME344','Thermal Engineering Laboratory II',5,0,'MECH',6,3,'ENG103',20,10),(94,'CE071','Principles of Environmental Science and Engineering',5,3,'MECH',7,3,'ENG103',20,10),(95,'GE035','Power Plant Engineering',5,4,'MECH',7,3,'ENG103',20,10),(96,'ME433','Mechatronics',10,5,'MECH',8,3,'ENG103',20,10),(97,'ME434','Microprocessor Lab',5,3,'MECH',8,3,'ENG103',20,10),(98,'ENG103','Engineering Mechanics',2,4,'ECE',1,3,'ENG103',20,10),(99,'ENG104','Engineering Graphics',4,23,'ECE',1,3,'ENG103',20,10),(100,'ENG106','Engineering Physics',45,2,'ECE',2,3,'ENG103',20,10),(101,'ENG107','Engineering Chemistry',5,0,'ECE',2,3,'ENG103',20,10),(102,'ECE302','Electrical Circuits and Network Theory',5,3,'ECE',3,3,'ENG103',20,10),(103,'ECE305','Solid State Devices',5,4,'ECE',3,3,'ENG103',20,10),(104,'ECE403','Electronic Circuits',10,5,'ECE',4,3,'ENG103',20,10),(105,'ECE405','Digital Electronics',5,3,'ECE',4,3,'ENG103',20,10),(106,'ECE503','Linear Integrated Circuits',2,4,'ECE',5,3,'ENG103',20,10),(107,'ECE504','Electromagnetic Theory',4,23,'ECE',5,3,'ENG103',20,10),(108,'ECE603','Integrated Circuit Technology',45,2,'ECE',6,3,'ENG103',20,10),(109,'ECE604','Microwave Engineering',5,0,'ECE',6,3,'ENG103',20,10),(110,'ECE702','Radiation and Propagation',5,3,'ECE',7,3,'ENG103',20,10),(111,'ECE704','Electronic Instrumentation',5,4,'ECE',7,3,'ENG103',20,10),(112,'ECE802','Modern Communication Systems',10,5,'ECE',8,3,'ENG103',20,10),(113,'ECE803','Radar and Navigation Aids',5,3,'ECE',8,3,'ENG103',20,10),(114,'MA533','Mathematical Foundations of Computer Science',2,4,'MCA',1,3,'ENG103',20,10),(115,'MC503','Data Structures',4,23,'MCA',1,3,'ENG103',20,10),(116,'MC502','Data Communication and Networking',45,2,'MCA',2,3,'ENG103',20,10),(117,'MC506','Operating System',5,0,'MCA',2,3,'ENG103',20,10),(118,'MC601','Data Base System Concepts',5,3,'MCA',3,3,'ENG103',20,10),(119,'MC605','Software Engineering',5,4,'MCA',3,3,'ENG103',20,10),(120,'MC602','Unix and Network Programming',10,5,'MCA',4,3,'ENG103',20,10),(121,'MC608','Multimedia Systems',5,3,'MCA',4,3,'ENG103',20,10),(122,'MC701','Programming in ASP .Net',2,4,'MCA',5,3,'ENG103',20,10),(123,'MC703','Distributed Date Base Systems',4,23,'MCA',5,3,'ENG103',20,10),(124,'MC705','Web Technology',45,2,'MCA',6,3,'ENG103',20,10),(125,'MC606','Advanced Java Programming',5,0,'MCA',6,3,'ENG103',20,10),(126,'C107','ENGINEERING DRAWING',2,4,'IT',1,3,'ENG103',20,10),(127,'C108','WORKSHOP PRACTICE',4,23,'IT',1,3,'ENG103',20,10),(128,'C206','ENGINEERING MECHANICS',45,2,'IT',2,3,'ENG103',20,10),(129,'IT033','Data structures & Algorithms',5,0,'IT',2,3,'ENG103',20,10),(130,'IT034','Digital Techniques',5,3,'IT',3,3,'ENG103',20,10),(131,'IT031','Discrete mathematics',5,4,'IT',3,3,'ENG103',20,10),(132,'IT041','Numerical Techniques',10,5,'IT',4,3,'ENG103',20,10),(133,'IT045','Database Management System',5,3,'IT',4,3,'ENG103',20,10),(134,'IT051','Probability Theory & its application',2,4,'IT',5,3,'ENG103',20,10),(135,'IT056','Software Engineering',4,23,'IT',5,3,'ENG103',20,10),(136,'IT061','Data Communication',45,2,'IT',6,3,'ENG103',20,10),(137,'IT062','Computer Graphics',5,0,'IT',6,3,'ENG103',20,10),(138,'IT071','Engineering Economics & Management',2,4,'IT',7,3,'ENG103',20,10),(139,'IT072','Graph Theory & Applications',4,23,'IT',7,3,'ENG103',20,10),(140,'IT081','High speed Networks',45,2,'IT',8,3,'ENG103',20,10),(141,'IT082','Distributed Computing',5,0,'IT',8,3,'ENG103',20,10),(144,'DSA','Gf',4,34,'NAT',0,3,'ENG103',20,10);
 /*!40000 ALTER TABLE `subjectcreditdetails` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -2536,9 +2646,9 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `timetablesettings`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `timetablesettings` (
-  `SettingsId` int NOT NULL AUTO_INCREMENT,
+  `SettingsId` int(11) NOT NULL AUTO_INCREMENT,
   `TimeTableName` varchar(30) DEFAULT NULL,
   `Intake` varchar(50) DEFAULT NULL,
   `CourseCode` varchar(20) NOT NULL DEFAULT '',
@@ -2546,7 +2656,7 @@ CREATE TABLE `timetablesettings` (
   `ToDate` date DEFAULT NULL,
   `FromDay` varchar(30) DEFAULT NULL,
   `ToDay` varchar(30) DEFAULT NULL,
-  `NumberOfSlots` int NOT NULL DEFAULT '0',
+  `NumberOfSlots` int(11) NOT NULL DEFAULT '0',
   `FromTime1` varchar(50) DEFAULT NULL,
   `ToTime1` varchar(50) DEFAULT NULL,
   `FromTime2` varchar(50) DEFAULT NULL,
@@ -2568,7 +2678,7 @@ CREATE TABLE `timetablesettings` (
   `FromTime10` varchar(50) DEFAULT NULL,
   `ToTime10` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`SettingsId`)
-) ENGINE=MyISAM AUTO_INCREMENT=91 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=91 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2587,14 +2697,14 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `universitydetails`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `universitydetails` (
-  `UniversityId` int NOT NULL AUTO_INCREMENT,
+  `UniversityId` int(11) NOT NULL AUTO_INCREMENT,
   `UniversityCode` varchar(5) NOT NULL DEFAULT '',
   `UniversityName` varchar(100) DEFAULT NULL,
   `UniversityAddress` varchar(250) NOT NULL DEFAULT '',
   `UniversityState` varchar(50) DEFAULT NULL,
-  `CountryId` int NOT NULL DEFAULT '0',
+  `CountryId` int(11) NOT NULL DEFAULT '0',
   `UniversityPincode` varchar(50) DEFAULT NULL,
   `UniversityPhoneNumber` varchar(50) DEFAULT NULL,
   `UniversityFaxNumber` varchar(50) DEFAULT NULL,
@@ -2605,7 +2715,7 @@ CREATE TABLE `universitydetails` (
   `ContactPersonPhoneNumber` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`UniversityId`),
   KEY `UniversityName` (`UniversityName`)
-) ENGINE=MyISAM AUTO_INCREMENT=126 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=126 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2624,14 +2734,14 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `usercreation`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `usercreation` (
-  `UserId` int NOT NULL AUTO_INCREMENT,
+  `UserId` int(11) NOT NULL AUTO_INCREMENT,
   `UserName` varchar(50) DEFAULT NULL,
   `Password` varchar(50) DEFAULT NULL,
-  `UserType` int NOT NULL DEFAULT '0',
+  `UserType` int(11) NOT NULL DEFAULT '0',
   PRIMARY KEY (`UserId`)
-) ENGINE=MyISAM AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=8 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2650,12 +2760,12 @@ UNLOCK TABLES;
 
 DROP TABLE IF EXISTS `usertypemaster`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
+/*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `usertypemaster` (
-  `UserId` int NOT NULL AUTO_INCREMENT,
+  `UserId` int(11) NOT NULL AUTO_INCREMENT,
   `UserType` varchar(50) DEFAULT NULL,
   PRIMARY KEY (`UserId`)
-) ENGINE=MyISAM AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb3;
+) ENGINE=MyISAM AUTO_INCREMENT=7 DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -2677,36 +2787,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2023-12-07  8:51:56
-
---
--- Table structure for table `designation`
---
-
-DROP TABLE IF EXISTS `designation`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `designation` (
-  `designationname` varchar(30) DEFAULT NULL,
-  `desigid` int(11) NOT NULL AUTO_INCREMENT,
-  PRIMARY KEY (`desigid`)
-) ENGINE=MyISAM AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb3;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `gradeschemedetails`
---
-
-DROP TABLE IF EXISTS `gradeschemedetails`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `gradeschemedetails` (
-  `gradeschemeid` int(11) NOT NULL AUTO_INCREMENT,
-  `awardingbody` int(11) NULL,
-  `lowerlimit` int(11) NULL,
-  `symbol` varchar(20) DEFAULT NULL,
-  `upperlimit` int(11) NULL,
-  `grade` varchar(10) DEFAULT NULL,
-  PRIMARY KEY (`gradeschemeid`)
-) ENGINE=MyISAM AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb3;
-/*!40101 SET character_set_client = @saved_cs_client */;
+-- Dump completed on 2026-12-28 14:20:10

@@ -138,12 +138,12 @@ print "<tr><td align='center' colspan='4'>\n";
 if ($page == 1) // this is the first page - there is no previous page
 echo "Previous";
 else            // not the first page, link to the previous page
-echo "<a href='levels?page=" . ($page - 1) . "'>Previous</a>";
+echo "<a href='level.php?page=" . ($page - 1) . "'>Previous</a>";
 print " ||  \n";
 if ($page == $pager->numPages) // this is the last page - there is no next page
 echo "Next";
 else            // not the last page, link to the next page
-echo "<a href='levels?page=" . ($page + 1) . "'>Next</a>";
+echo "<a href='level.php?page=" . ($page + 1) . "'>Next</a>";
 print "<br>$page of $pager->numPages</td></tr></table></form>\n";
 }
 }
@@ -217,12 +217,12 @@ print "<tr><td align='center' colspan='4'>\n";
 if ($page == 1) // this is the first page - there is no previous page
 echo "Previous";
 else            // not the first page, link to the previous page
-echo "<a href='levels?page=" . ($page - 1) . "'>Previous</a>";
+echo "<a href='level.php?page=" . ($page - 1) . "'>Previous</a>";
 print " ||  \n";
 if ($page == $pager->numPages) // this is the last page - there is no next page
 echo "Next";
 else            // not the last page, link to the next page
-echo "<a href='levels?page=" . ($page + 1) . "'>Next</a>";
+echo "<a href='level.php?page=" . ($page + 1) . "'>Next</a>";
 print "<br>$page of $pager->numPages</td></tr></table></form>\n";
 }
 
@@ -288,7 +288,7 @@ if(isset($_POST['btndelete']))
 deletefill();
 $screenfordelete=$_POST['btndelete'];
 $_SESSION['screenfordelete']=$screenfordelete;
-echo "<script langauge='javascript'>var result=confirm('Are You Sure Want to Delete');if(result){val='delete';self.location='levels?cat=' + val;}else{val='dontdelete';self.location='levels?cat=' + val;}</script>";
+echo "<script langauge='javascript'>var result=confirm('Are You Sure Want to Delete');if(result){val='delete';self.location='level.php?cat=' + val;}else{val='dontdelete';self.location='level.php?cat=' + val;}</script>";
 }
 /*****************************Deleet Button Code Ends***********************/
 
