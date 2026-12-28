@@ -73,7 +73,7 @@ $query=mysql_query("select count(designationname) from designation where designa
 $querycount=mysql_result($query,0);
 if($querycount==0)
 {
-$queryinsert=mysql_query("insert into designation values('0','$designationname')");
+$queryinsert=mysql_query("insert into designation values('$designationname','0')");
 if($queryinsert)echo "<script language='javascript'>alert('Successfully Inserted...')</script>";
 else echo "<script language='javascript'>alert('Failed...')</script>";
 mainform();

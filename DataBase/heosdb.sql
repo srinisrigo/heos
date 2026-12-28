@@ -2678,3 +2678,35 @@ UNLOCK TABLES;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
 -- Dump completed on 2023-12-07  8:51:56
+
+--
+-- Table structure for table `designation`
+--
+
+DROP TABLE IF EXISTS `designation`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `designation` (
+  `designationname` varchar(30) DEFAULT NULL,
+  `desigid` int(11) NOT NULL AUTO_INCREMENT,
+  PRIMARY KEY (`desigid`)
+) ENGINE=MyISAM AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb3;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `gradeschemedetails`
+--
+
+DROP TABLE IF EXISTS `gradeschemedetails`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `gradeschemedetails` (
+  `gradeschemeid` int(11) NOT NULL AUTO_INCREMENT,
+  `awardingbody` int(11) NULL,
+  `lowerlimit` int(11) NULL,
+  `symbol` varchar(20) DEFAULT NULL,
+  `upperlimit` int(11) NULL,
+  `grade` varchar(10) DEFAULT NULL,
+  PRIMARY KEY (`gradeschemeid`)
+) ENGINE=MyISAM AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb3;
+/*!40101 SET character_set_client = @saved_cs_client */;

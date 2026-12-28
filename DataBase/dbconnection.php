@@ -1,7 +1,7 @@
 <?php
-$_HostAddress="172.29.0.2";
+$_HostAddress="localhost";
 $_UserName="root";
-$_Password="tcfPm)y_Io7nLt9c";
+$_Password="admin";
 $con = @mysql_connect($_HostAddress,$_UserName,$_Password);
 if (!$con){
    echo( "<p>Unable to connect to database manager.</p>");

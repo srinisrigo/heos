@@ -137,7 +137,7 @@ $Intake=$Fetch["Intake"];
 $StartDate=$Fetch["StartDate"]; $startdate=date('d-M-Y',strtotime($StartDate));
 $ExtensionDate1=$Fetch["ExtensionDate1"];$ExtensionDate1=date('d-M-Y',strtotime($ExtensionDate1));
 $ExtensionDate2=$Fetch["ExtensionDate2"]; $ExtensionDate2=date('d-M-Y',strtotime($ExtensionDate2));
-$studentstrength=$Fetch["studentstrength"];
+$studentstrength=isset($Fetch["studentstrength"])? $Fetch["studentstrength"]:0;
 
 print "<tr><td name=d[] value=$sno class=balanceheaderrow>$sno</td>
 <td>$Intake</td><td>$startdate</td><td>$ExtensionDate1</td><td>$ExtensionDate2</td><td>$studentstrength</td>

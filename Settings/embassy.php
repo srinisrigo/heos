@@ -151,7 +151,7 @@ print "<form method='post' name='EmbassyAddress'>
 $sno=1;
 while($Fetch=mysql_fetch_array($queryselectEmbassyexec))
 {
-$recordid=$Fetch["recordid"];
+$recordid=$Fetch["EmbassyAddressId"];
 $CountryId=$Fetch["CountryId"];
 $EmbassyCode=$Fetch["EmbassyCode"];
 $Address=$Fetch["Address"];
@@ -307,7 +307,7 @@ $querySelectEmbassyExec=mysql_query($querySelectEmbassy);
 
 while($Fetch=mysql_fetch_array($querySelectEmbassyExec))
 {
-$recordid=$Fetch["recordid"];
+$recordid=$Fetch["EmbassyAddressId"];
 $CountryId=$Fetch["CountryId"];
 $EmbassyCode=$Fetch["EmbassyCode"];
 $Address=$Fetch["Address"];
