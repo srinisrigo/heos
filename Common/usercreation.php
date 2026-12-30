@@ -65,7 +65,7 @@ print "<form action=\"usercreation.php\" method=\"post\" name=\"form\">
 <tr><td>User Name</td><td><input name=\"username\" type=\"text\"></td></tr>
 <tr><td>Password</td><td><input name=\"password\" type=\"text\"></td></tr>
 <tr><td>User Type</td><td><select name=\"usertype\"><option value=\"none\">select</option>\n";
-$con=mysql_connect("192.168.15.24","root","admin");
+// $con=mysql_connect("192.168.15.24","root","admin");
 $sql=mysql_query("SELECT * from usertypemaster");
 while($ar=mysql_fetch_array($sql)){
 $userid=$ar['UserId']; $usertype=$ar['UserType'];

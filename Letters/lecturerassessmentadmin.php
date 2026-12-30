@@ -17,8 +17,8 @@ function closepopup()
 <?php
         print "<form action=\"lecturerassessmentadmin.php\" method=\"post\" name=\"lecturerassessmentadmin\">
         <table align=\"center\" border=0 cellspacing=1 cellpadding=0><tr><td align=\"center\" colspan=\"6\"><b>LECTURER PRESENTATION/ASSESSMENT FORM</b></td></tr>";
-        $con=mysql_connect("192.168.15.24","root","admin");
-        $db=mysql_select_db("heos",$con);
+        // $con=mysql_connect("192.168.15.24","root","admin");
+        // $db=mysql_select_db("heos",$con);
         $rs1=mysql_query("select nameoflecturer,subject,level,details,marks,othercomments,assessedby from lecturerassessmentform;",$con);
         while($res1=mysql_fetch_array($rs1))
         {
@@ -57,8 +57,8 @@ function closepopup()
                 $Date1=$_POST['Date1'];
                 $comments=$_POST['comments'];
                 $Dat1=date('Y-m-d',strtotime($Date1));
-                $con=mysql_connect("192.168.15.24","root","admin");
-                $db=mysql_select_db("heos",$con);
+                // $con=mysql_connect("192.168.15.24","root","admin");
+                // $db=mysql_select_db("heos",$con);
                 $updatelecturer=mysql_query("update lecturerassessmentform set comments='$comments',checkeddate='$Dat1',STATUS='1'",$con);
                 echo "<script text/javascript>window.close();</script>";
 

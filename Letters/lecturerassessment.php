@@ -16,8 +16,8 @@
       if(isset($_POST['add']))
       {
          $assessment=$_POST['assessment'];
-         $con=mysql_connect("192.168.15.24","root","admin");
-         $db=mysql_select_db("heos",$con);
+         // $con=mysql_connect("192.168.15.24","root","admin");
+         // $db=mysql_select_db("heos",$con);
          $inserfeedback=mysql_query("insert into lecturerassessment values('0','$assessment')",$con);
 
       }

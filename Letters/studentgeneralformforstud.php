@@ -8,8 +8,8 @@
 <?php
         print "<form action=\"studentgeneralformforstud.php\" method=\"post\" name=\"studentgeneralformforstud\">
         <table align=\"center\" border=0 cellspacing=1 cellpadding=0><tr><td align=\"center\" colspan=\"6\"><b>STUDENT GENERAL FORM</b></td></tr>";
-        $con=mysql_connect("192.168.15.24","root","admin");
-        $db=mysql_select_db("heos",$con);
+        // $con=mysql_connect("192.168.15.24","root","admin");
+        // $db=mysql_select_db("heos",$con);
         $rs1=mysql_query("select studentregistration.studentidno,studentregistration.studentfirstname,studentregistration.studentsurname,studentregistration.course,studentinformationname.corraddress,studentinformationname.corrpostcode,studentinformationname.corrphoneno,studentregistration.email from studentregistration,studentinformationname where studentinformationname.studentidno = studentregistration.studentidno;",$con);
         while($res1=mysql_fetch_array($rs1))
         {
@@ -28,8 +28,8 @@
         <tr><td>Email :</td><td>$email</td>
         <td>General Query :</td><td><textarea name=\"query\" id=\"query\" rows=\"4\"></textarea></td></tr>
         <tr><td>Staff Name :</td><td><select size=\"1\" name=\"staff\" id=\"staff\"><option value=\"value1\">--Select--</option>";
-        $con=mysql_connect("192.168.15.24","root","admin");
-        $db=mysql_select_db("heos",$con);
+        // $con=mysql_connect("192.168.15.24","root","admin");
+        // $db=mysql_select_db("heos",$con);
         $rs=mysql_query("select staffinformationid,title,firstname,middlename,lastname from staffpersonalinformation",$con);
         while($res1=mysql_fetch_array($rs))
         {
@@ -53,8 +53,8 @@
                 $feedback=$_POST['feedback'];
                 $Date1=$_POST['Date1'];
                 $Dat1=date('Y-m-d',strtotime($Date1));
-                $con=mysql_connect("192.168.15.24","root","admin");
-                $db=mysql_select_db("heos",$con);
+                // $con=mysql_connect("192.168.15.24","root","admin");
+                // $db=mysql_select_db("heos",$con);
 
                 $queryinsert=mysql_query("insert into studentgeneralformforstud values('0','$studentidno','$query','$staff','$feedback','$Dat1','','','','0' )",$con);
 

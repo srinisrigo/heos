@@ -14,8 +14,8 @@ function newwin(newwin)
 
         print "<form action=\"listlecturerfeedback.php\" method=\"post\" name=\"listlecturerfeedback\">
         <table align=\"center\" border=0 cellspacing=1 cellpadding=0><tr><td align=\"center\" colspan=\"6\"><b>List Lecturer Feedback</b></td></tr>";
-        $con=mysql_connect("192.168.15.24","root","admin");
-        $db=mysql_select_db("heos",$con);
+        // $con=mysql_connect("192.168.15.24","root","admin");
+        // $db=mysql_select_db("heos",$con);
         $rs1=mysql_query("select distinct(studentidno) from lecturerfeedbackform;",$con);
         $var=1;  $no=0;
         print "<table align=\"left\"  border=0 cellspacing=1 cellpadding=0><tr><br><td>S.No.</td><td></td><td>Student Id No</td></tr>";

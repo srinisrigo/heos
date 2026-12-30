@@ -1,7 +1,10 @@
-<?php session_start(); ?>
+<?php session_start();
+include "../DataBase/dbconnection.php";
+ ?>
 <html>
 <head><title>Staff Availability</title>
-<link href="./Images/heoscss.css" rel="stylesheet">
+<link href="../Images/heoscss.css" rel="stylesheet">
+<script type="text/javascript" src="../Images/datetimepicker.js"></script>
 <script language="javascript">
 function checkedAll(obj,wch){
 if (obj.checked && wch==7){ for(i=0;i<=6;i++){ st='Check['+i+']'; document.getElementById(st).checked=1; } return false; }
@@ -51,7 +54,7 @@ print "<form method=post>
 <table align=center cellspacing=1 cellpadding=0>
 <tr><th colspan=2>Staff Availability</th></tr>
 <tr><td>Staff Name</td><td><select name=\"staffnamedrop\" id=\"staffnamedrop\"><option value=\"none\">--Select--</option>";
-$con=mysql_connect("192.168.15.26","root","admin"); $db=mysql_select_db("heos",$con);
+// // $con=mysql_connect("192.168.15.26","root","admin"); // $db=mysql_select_db("heos");
 $rs=mysql_query("select * from staffpersonalinformation");
 while($rr=mysql_fetch_array($rs)){ $staffname=$rr["firstname"].' '.$rr["lastname"];; $staffid=$rr["staffid"]; echo"<option value=$staffid>$staffname --$staffid</option>"; }
 print"</td></select></tr>
@@ -83,7 +86,7 @@ $staffid=$_POST['staffnamedrop'];
 $Alist=$_POST['list']; $Elist=explode('.',$Alist); $subA=array();
 foreach($Elist as $kk=>$ElistV){if(!empty($ElistV)){ $listV=explode('--',$ElistV); $subA[]=$listV[1]; } }
 $ACheck=$_POST['Check']; $availabilty=implode('.',$ACheck);
-$con=mysql_connect("192.168.15.26","root","admin"); $db=mysql_select_db("heos",$con);
+// // $con=mysql_connect("192.168.15.26","root","admin"); // $db=mysql_select_db("heos");
 foreach($subA as $k=>$scode){
 $exist=mysql_query("select count(*) from staffavailabilitytimetable where staffid='$staffid' and subjectcode='$scode'");
 if(mysql_result($exist,0)==0) $insert=mysql_query("insert into staffavailabilitytimetable values('0','$staffid','$scode','$availabilty')");
@@ -133,17 +136,16 @@ function fillPage($page)
 $_SESSION['pagevalueForCohort']=$page;
 $page  = (int) $page;
 $limit = 5;
-$con=mysql_connect("192.168.15.26","root","admin");
-$db=mysql_select_db("heos",$con);
+// // $con=mysql_connect("192.168.15.26","root","admin");// $db=mysql_select_db("heos");
 $result1 =("select count(*) from staffavailabilitytimetable");
-$result=mysql_query($result1,$con);
+$result=mysql_query($result1);
 $total = mysql_result($result,0);
 $pager  = getPagerData($total, $limit, $page);
 if($total==0){ $offset=0; } else {  $offset = $pager->offset; }
 $limit  = $pager->limit;
 $page   = $pager->page;
 $queryselectcourse="SELECT * from staffavailabilitytimetable limit $offset,$limit";
-$queryselectcourseexec=mysql_query($queryselectcourse,$con);
+$queryselectcourseexec=mysql_query($queryselectcourse);
 print "<br><form method=post>
 <table border=0 align=center cellspacing=1 cellpadding=0>
 <tr><th>S.NO</th><th>Staff Name</th><th>Subject Name</th><th>Availability</th><th></th></tr>";
@@ -152,9 +154,14 @@ while($rs10=mysql_fetch_array($queryselectcourseexec)){
 $staffavailabilityid=$rs10["staffavailabilityid"];
 $StaffId=$rs10["staffid"];
 $rt=mysql_query("select * from staffpersonalinformation where staffid='$StaffId'");
-while($arr=mysql_fetch_array($rt)){ $StaffName1=$arr["firstname"].' '.$arr["lastname"]; }
+while($arr=mysql_fetch_array($rt)){ 
+    $StaffName1= (!empty($arr["title"])?$arr["title"].' ':'');
+    $StaffName1 .= (!empty($arr["firstname"])?$arr["firstname"].' ':''); 
+    $StaffName1 .= (!empty($arr["middlename"])?$arr["middlename"].' ':''); 
+    $StaffName1 .= (!empty($arr["lastname"])?$arr["lastname"]:''); 
+}
 $subjectcode=$rs10["subjectcode"];
-$rt=mysql_query("select SubjectName from subjectcreditdetails where SubjectCode='$subjectcode'"); $SubjectName=mysql_result($rt,"SubjectName");
+$rt=mysql_query("select SubjectName from subjectcreditdetails where SubjectCode='$subjectcode'"); $SubjectName=mysql_result($rt,0);
 $Availability=$rs10["availability"];
 $EAvailability=explode('.',$Availability); $daysE=array();
 foreach($EAvailability as $k=>$value){
@@ -176,9 +183,9 @@ print "<tr><td name=d[] value=$sno>$sno</td><td>$StaffName1 -- $StaffId</td><td>
 $sno=$sno+1;
 }
 print "<tr><td align=center colspan=6>";
-if($page == 1) echo "Previous"; else echo "<a href=\"staffavailability.php?page=" . ($page - 1) . "\">Previous</a>";
+if($page == 1) echo "Previous"; else echo "<a href=\"staffavailable.php?page=" . ($page - 1) . "\">Previous</a>";
 print " ||  \n";
-if ($page == $pager->numPages) echo "Next";  else  echo "<a href=\"staffavailability.php?page=" . ($page + 1) . "\">Next</a>";
+if ($page == $pager->numPages) echo "Next";  else  echo "<a href=\"staffavailable.php?page=" . ($page + 1) . "\">Next</a>";
 print "<br>$page of $pager->numPages</td></tr></table></form>";
 }
 ?>
@@ -207,8 +214,8 @@ $coursefordelete=$_POST['deleteButton'];
 
 $_SESSION['coursefordelete']=$coursefordelete;
 echo "<script langauge=\"javascript\">var result=confirm('Are You Sure Want to Delete');
-if(result){val='delete';self.location='staffavailability.php?cat=' + val;}
-else{val='dontdelete';self.location='staffavailability.php?cat=' + val;}</script>";
+if(result){val='delete';self.location='staffavailable.php?cat=' + val;}
+else{val='dontdelete';self.location='staffavailable.php?cat=' + val;}</script>";
 }
 /*****************************Deleet Button Code Ends***********************/
 @$cat=$_GET['cat'];
@@ -217,10 +224,9 @@ if(isset($cat) and strlen($cat) == 6)
 $coursedelete=$_SESSION['coursefordelete'];
 $coursearray=array_keys($coursedelete);
 echo $coursearray[0];
-$con=mysql_connect("192.168.15.26","root","admin");
-$db=mysql_select_db("heos",$con);
+// // $con=mysql_connect("192.168.15.26","root","admin"); // $db=mysql_select_db("heos");
 $querycoursedelete="delete from staffavailabilitytimetable where staffavailabilityid='$coursearray[0]'";
-$querycoursedeleteexec=mysql_query($querycoursedelete,$con);
+$querycoursedeleteexec=mysql_query($querycoursedelete);
 if($querycoursedeleteexec) print "<script langauge=\"javascript\">alert('Successfully Deleted');</script>";
 $page=$_SESSION['pagevalueForCohort'];
 fillpage($page);
@@ -250,7 +256,7 @@ if(isset($_POST['btnupdate'])){
 $staffid=$_POST['staffid'];
 $subcode=$_POST['subcode'];
 $ECheck=$_POST['ECheck']; $availability=implode('.',$ECheck);
-$con=mysql_connect("192.168.15.26","root","admin"); $db=mysql_select_db("heos",$con);
+// // $con=mysql_connect("192.168.15.26","root","admin"); // $db=mysql_select_db("heos");
 $update=mysql_query("update staffavailabilitytimetable set availability='$availability' where staffid='$staffid' and subjectcode='$subcode'");
 if($update) print "<script langauge=\"javascript\">alert('Successfully Updated');</script>";
 CollegeDetailsfill();
@@ -259,8 +265,8 @@ CollegeDetailsfill();
 function editFill(){
 $page=$_SESSION['pagevalueForCohort'];
 $limit = 5;
-$con=mysql_connect("192.168.15.26","root","admin"); $db=mysql_select_db("heos",$con);
-$result =mysql_query("select count(*) from staffavailabilitytimetable",$con);
+// // $con=mysql_connect("192.168.15.26","root","admin"); // $db=mysql_select_db("heos");
+$result =mysql_query("select count(*) from staffavailabilitytimetable");
 $total = mysql_result($result, 0);
 $pager  = getPagerData($total, $limit, $page);
 $offset = $pager->offset;
@@ -278,7 +284,7 @@ $StaffId=$rs14[1];
 $rt=mysql_query("select * from staffpersonalinformation where staffid='$StaffId'");
 while($arr=mysql_fetch_array($rt)){ $StaffName1=$arr["firstname"].' '.$arr["lastname"]; }
 $subjectcode=$rs14[2];
-$rt=mysql_query("select SubjectName from subjectcreditdetails where SubjectCode='$subjectcode'"); $SubjectName=mysql_result($rt,"SubjectName");
+$rt=mysql_query("select SubjectName from subjectcreditdetails where SubjectCode='$subjectcode'"); $SubjectName=mysql_result($rt,0);
 $Availability=$rs14[3];
 $EAvailability=explode('.',$Availability); $daysE=array();
 foreach($EAvailability as $k=>$value){ if(!empty($value))
@@ -334,9 +340,9 @@ else print "<tr><td name=d[] value=$sno>$sno</td><td>$StaffName1 -- $StaffId</td
 $sno=$sno+1;
 }
 print "<tr><td align=center colspan=6>";
-if($page == 1) echo "Previous"; else echo "<a href=\"staffavailability.php?page=" . ($page - 1) . "\">Previous</a>";
+if($page == 1) echo "Previous"; else echo "<a href=\"staffavailable.php?page=" . ($page - 1) . "\">Previous</a>";
 print " ||  \n";
-if ($page == $pager->numPages) echo "Next";  else  echo "<a href=\"staffavailability.php?page=" . ($page + 1) . "\">Next</a>";
+if ($page == $pager->numPages) echo "Next";  else  echo "<a href=\"staffavailable.php?page=" . ($page + 1) . "\">Next</a>";
 print "<br>$page of $pager->numPages</td></tr></table></form>";
 
 }

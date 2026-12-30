@@ -49,8 +49,8 @@
        $otherissues=$_POST['otherissues'];
        $sysdate=date('d-M-Y');
        $dateofapplication=date('Y-m-d',strtotime($sysdate));
-       $con=mysql_connect("192.168.15.24","root","admin");
-       $db=mysql_select_db("heos",$con);
+       // $con=mysql_connect("192.168.15.24","root","admin");
+       // $db=mysql_select_db("heos",$con);
 
        $insertappraisal=mysql_query("insert into staffappraisal values('0','$appraiseename','$grade','$appointdate','$appraisername','$place','$appraisaldate','$time1','$activities','$helped','$achievement','$suggest','$outline','$otherissues','$dateofapplication','')",$con);
      }

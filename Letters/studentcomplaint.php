@@ -18,8 +18,8 @@ function closepopup()
 <?php
         print "<form action=\"studentcomplaint.php\" method=\"post\" name=\"studentcomplaint\">
         <table align=\"center\" border=0 class=\"label\" cellspacing=1 cellpadding=0><tr><td align=\"center\" colspan=\"6\"><b>STUDENT COMPLAINT FORM</b></td></tr>";
-        $con=mysql_connect("192.168.15.24","root","admin");
-        $db=mysql_select_db("heos",$con);
+        // $con=mysql_connect("192.168.15.24","root","admin");
+        // $db=mysql_select_db("heos",$con);
         $rs1=mysql_query("select complaintno,detailsofcomplaint from studentcomplaintform",$con);
         while($res1=mysql_fetch_array($rs1))
         {
@@ -50,8 +50,8 @@ function closepopup()
                 if(!empty($_POST['radio1'])) $finaloutcome=$_POST['radio1']; else $finaloutcome=0;
                 if(!empty($_POST['radio2'])) $querysatisfactorly=$_POST['radio2']; else $querysatisfactorly=0;
                 $Dat1=date('Y-m-d',strtotime($Date1));
-                $con=mysql_connect("192.168.15.24","root","admin");
-                $db=mysql_select_db("heos",$con);
+                // $con=mysql_connect("192.168.15.24","root","admin");
+                // $db=mysql_select_db("heos",$con);
 
                 $queryinsert=mysql_query("update studentcomplaintform SET complainttakenby='$complainttakenby',complaintassessment='$complaintassessment',correctivemeasuretaken='$cmeasuretaken',checkeddate='$Dat1',finaloutcome='$finaloutcome',querysatisfactorly='$querysatisfactorly',STATUS='1' where complaintno='$complaintno'",$con);
                 echo "<script text/javascript>window.close();</script>";

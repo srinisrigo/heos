@@ -15,8 +15,8 @@
         </textarea></td></tr></table>
 
         <table align=\"center\"><tr><br><td><b>Please note that appeals will not be considered against the academic judgment of the Examiners.</b></td></tr>";
-        $con=mysql_connect("192.168.15.24","root","admin");
-        $db=mysql_select_db("heos",$con);
+        // $con=mysql_connect("192.168.15.24","root","admin");
+        // $db=mysql_select_db("heos",$con);
         $select=mysql_query("select studentregistration.studentidno,studentregistration.studentfirstname,studentregistration.studentsurname,studentregistration.course,studentregistration.intake,studentinformationname.corraddress,studentinformationname.corrpostcode from studentregistration,studentinformationname where studentregistration.studentidno=studentinformationname.studentidno",$con);
         while($res=mysql_fetch_array($select))
         {
@@ -71,8 +71,8 @@
         $Dat1=date('Y-m-d',strtotime($Date1));
         $sysdate=date('d-M-Y');
         $sdate=date('Y-m-d',strtotime($sysdate));
-        $con=mysql_connect("192.168.15.24","root","admin");
-        $db=mysql_select_db("heos",$con);
+        // $con=mysql_connect("192.168.15.24","root","admin");
+        // $db=mysql_select_db("heos",$con);
 
         $queryappeals=mysql_query("insert into appealsform values('0','$studentidno','$groundsappeal','$yourcase','$additionalsheet','$name','$department','$Dat1','$sdate','$correspondence','','','','')",$con);
 

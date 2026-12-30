@@ -127,7 +127,7 @@ $page  = (int) $page;
 $limit = 5;
 
 
-$db=mysql_select_db("heos");
+// $db=mysql_select_db("heos");
 $result =mysql_query("select count(*) from coursedetails");
 $total = mysql_result($result, 0);
 $pager  = getPagerData($total, $limit, $page);
@@ -170,12 +170,12 @@ print "<tr><td align='center' colspan='9'>\n";
 if ($page == 1) // this is the first page - there is no previous page
 echo "Previous";
 else            // not the first page, link to the previous page
-echo "<a href='CourseDetails.php?page=" . ($page - 1) . "'>Previous</a>";
+echo "<a href='Programme.php?page=" . ($page - 1) . "'>Previous</a>";
 print " ||  \n";
 if ($page == $pager->numPages) // this is the last page - there is no next page
 echo "Next";
 else            // not the last page, link to the next page
-echo "<a href='CourseDetails.php?page=" . ($page + 1) . "'>Next</a>";
+echo "<a href='Programme.php?page=" . ($page + 1) . "'>Next</a>";
 print "<br>$page of $pager->numPages</td></tr></table></form>\n";
 }
 }
@@ -212,8 +212,8 @@ $Coursefordelete=$_POST['deleteButton'];
 
 $_SESSION['Coursefordelete']=$Coursefordelete;
 echo "<script langauge='javascript'>var result=confirm('Are You Sure Want to Delete');
-if(result){val='delete';self.location='CourseDetails.php?cat=' + val;}else{val='dontdelete';
-self.location='CourseDetails.php?cat=' + val;}</script>";
+if(result){val='delete';self.location='Programme.php?cat=' + val;}else{val='dontdelete';
+self.location='Programme.php?cat=' + val;}</script>";
 }
 /*****************************Deleet Button Code Ends***********************/
 
@@ -230,7 +230,7 @@ $Coursefordelete=$_SESSION['Coursefordelete'];
 $Coursearray=array_keys($Coursefordelete);
 
 
-$db=mysql_select_db("heos");
+// $db=mysql_select_db("heos");
 
 $querySelectCourseDel="select CourseId,CourseName from coursedetails where CourseCode='$Coursearray[0]'";
 $querySelectCourseDelExec=mysql_query($querySelectCourseDel);
@@ -340,7 +340,7 @@ function editFill()
 $page=$_SESSION['pagevalueforCourse'];
 $limit = 5;
 
-$db=mysql_select_db("heos");
+// $db=mysql_select_db("heos");
 $result =mysql_query("select count(*) from coursedetails");
 $total = mysql_result($result, 0);
 $pager  = getPagerData($total, $limit, $page);
@@ -424,7 +424,7 @@ print"</select></td>
 <td>Awarding Body</td><td><select name='UniversityName' id='UniversityName' class='citizen'>
 <option value='--Select--'>--Select--</option>";
 
-$db=mysql_select_db("heos");
+// $db=mysql_select_db("heos");
 $sql="select UniversityId,UniversityName from universitydetails";
 $rs=mysql_query($sql);
 while($ExecUniv=mysql_fetch_array($rs))
@@ -478,7 +478,7 @@ print"</select></td>
 <td>Awarding Body</td><td><select name='UniversityName' id='UniversityName' class='citizen'>
 <option value='--Select--'>--Select--</option>";
 
-$db=mysql_select_db("heos");
+// $db=mysql_select_db("heos");
 $sql="select UniversityId,UniversityName from universitydetails";
 $rs=mysql_query($sql);
 while($ExecUniv=mysql_fetch_array($rs))

@@ -18,8 +18,8 @@ function closepopup()
 <?php
         print "<form action=\"lecturerfeedbackadmin.php\" method=\"post\" name=\"lecturerfeedbackadmin\" enctype=\"multipart/form-data\">
         <table align =\"center\" border=0  cellspacing=1 cellpadding=0><tr><td align=\"center\" colspan=\"6\"><b>Lecturer Feed Back Form</b></td></tr>";
-        $con=mysql_connect("192.168.15.24","root","admin");
-        $db=mysql_select_db("heos",$con);
+        // $con=mysql_connect("192.168.15.24","root","admin");
+        // $db=mysql_select_db("heos",$con);
         $rs1=mysql_query("select studentidno,studentname,course,lecturername,subject,email,grade from lecturerfeedbackform;",$con);
         while($res1=mysql_fetch_array($rs1))
         {
@@ -35,8 +35,8 @@ function closepopup()
         <td>Student Name :</td><td>$studentname</td></tr><tr><td>Course :</td><td>$course</td>
         <td>Lecturer Name :</td><td>$lecturername</td></tr><tr><td>Subject :</td><td>$subject</td>
         <td>Email :</td><td>$email</td></tr>";           
-        $con=mysql_connect("192.168.15.24","root","admin");
-        $db=mysql_select_db("heos",$con);
+        // $con=mysql_connect("192.168.15.24","root","admin");
+        // $db=mysql_select_db("heos",$con);
         $select=mysql_query("select feed,grade from lecturerfeedbackform where studentidno='$studentidno'",$con);
         $var=1;
         $no=0;
@@ -63,8 +63,8 @@ function closepopup()
                 $general=$_POST['general'];
                 $Date1=$_POST['Date1'];
                 $Dat1=date('Y-m-d',strtotime($Date1));
-                $con=mysql_connect("192.168.15.24","root","admin");
-                $db=mysql_select_db("heos",$con);
+                // $con=mysql_connect("192.168.15.24","root","admin");
+                // $db=mysql_select_db("heos",$con);
 
                 $queryinsert=mysql_query("update lecturerfeedbackform set generalcomments='$general',checkeddate='$Dat1',STATUS='1'",$con);
                 echo "<script text/javascript>window.close();</script>";

@@ -17,7 +17,7 @@ $xajax->processRequests();
 <head><title>Staff Details</title>
 <link href="./Images/heoscss.css" rel="stylesheet">
 <script language="javascript" type="text/javascript" src="staffvalidation.js"></script>
-<script type="text/javascript" src="./Images/datetimepicker.js"></script>
+<script type="text/javascript" src="../Images/datetimepicker.js"></script>
 <script language="javascript" type="text/javascript" src="./Images/javascript.js"></script>
 <?php $xajax->printJavascript(); ?>
 
@@ -164,16 +164,16 @@ print"<form name=\"Form\" method=\"post\" enctype=\"multipart/form-data\">
 <td>Last Name</td><td><input type=\"text\" name=\"staffnametext\"></td>
 <td rowspan=4 valign=\"top\"><img id=\"myImage\" width=\"80\" height=\"100\"></td></tr>
 <tr>
-<td>Date of Birth</td><td><input readonly name=\"dateOfBirthtext\" id=\"txtdateOfBirth\" size=13 onchange=\"return xajax_setAge(this.value);\">
-<A href=\"javascript:NewCal('txtdateOfBirth','ddmmmyyyy')\"><img src='./Images/cal.gif' width='18' height='20' border='0' valign=\"bottom\"></A></td>
+<td>Date of Birth</td><td><input readonly name=\"dateOfBirthtext\" id=\"txtdateOfBirth\" size=13 onchange=\"return setAge(this.value);\">
+<A href=\"javascript:NewCal('txtdateOfBirth','ddmmmyyyy')\"><img src='../Images/cal.gif' width='18' height='20' border='0' valign=\"bottom\"></A></td>
 <td>Age</td><td><input type=\"text\" name=\"agetext\" id=\"agetext\" size=1 maxlength=2>&nbsp;years</td>
 <td>Blood Group</td><td><input type=\"text\" name=\"bloodgroupdrop\" id=\"bloodgroupdrop\"></td></tr>
 <tr>
 <td>Gender</td><td><input name=\"opt_gender\" type=\"radio\" value=\"Male\" checked>Male<input name=\"opt_gender\" type=\"radio\" value=\"Female\">Female</td>
 <td>Marital Status</td><td><select name=\"maritaldrop\"><option value=\"none\">select</option><option value=\"Single\">Single</option><option value=\"Married\">Married</option><option value=\"Widow\">Widow</option></select></td>
 <td>Nationality</td><td><select name=\"nationdrop\" id=\"nationdrop\"><option value=\"none\">Select</option>";
-// $con=mysql_connect("192.168.15.26","root","admin");
-// $db=mysql_select_db("heos",$con);
+// // $con=mysql_connect("192.168.15.26","root","admin");
+// // $db=mysql_select_db("heos",$con);
 $sql=("select Countrycode,CountryName from countrydetails ORDER BY CountryName");
 $rs=mysql_query($sql,$con);
 while($a=mysql_fetch_array($rs))
@@ -182,7 +182,7 @@ $Countrycode=$a["Countrycode"];
 $CountryName=$a["CountryName"];
 echo"<option value=\"$Countrycode\">$CountryName</option>";
 }
-mysql_close($con);
+// // mysql_close($con);
 print"</select></td></tr>
 <tr><td>Present Address</td><td><textarea class=\"textarea\" name=\"presentAddresstext\" maxlength=\"200\"></textarea></td>
 <td>Permanent Address</td><td><textarea class=\"textarea\" name=\"permanentaddresstext\"  maxlength=\"200\">-do-</textarea></td>
@@ -190,18 +190,18 @@ print"</select></td></tr>
 </tr>
 <tr>
 <td>Date of Joining</td><td><input type=\"text\" readonly name=\"dateofjoiningtext\" id=\"dateofjoiningtext\" size=13>
-<a href=\"javascript:NewCal('dateofjoiningtext','ddmmmyyyy')\"><img src=\"./Images/cal.gif\" alt=\"Pick a date\" width=\"20\" height=\"20\" border=\"0\" valign=\"bottom\"></a></td>
+<a href=\"javascript:NewCal('dateofjoiningtext','ddmmmyyyy')\"><img src=\"../Images/cal.gif\" alt=\"Pick a date\" width=\"20\" height=\"20\" border=\"0\" valign=\"bottom\"></a></td>
 <td>Designation</td><td ><select name=\"designationdrop\" onchange=\"if(this.selectedIndex!=0) document.getElementById('typeofjobdrop').disabled=0; else{  document.getElementById('typeofjobdrop').selectedIndex=0; document.getElementById('typeofjobdrop').disabled=1; salaryDisable(1); }\"><option value=\"none\">Select</option>";
-// $con=mysql_connect("192.168.15.26","root","admin");
-// $db=mysql_select_db("heos",$con);
-$sql=("select distinct(designationname) from designation");
+// // $con=mysql_connect("192.168.15.26","root","admin");
+// // $db=mysql_select_db("heos",$con);
+$sql=("select distinct(designationname) from designation ORDER BY designationname");
 $rs=mysql_query($sql,$con);
 while($a=mysql_fetch_array($rs))
 {
 $designationname=$a["designationname"];
 echo"<option value=\"$designationname\">$designationname</option>";
 }
-mysql_close($con);
+// // mysql_close($con);
 print"</select></td>
 <td>Type of Job</td><td colspan=2><select name=\"typeofjobdrop\" id=\"typeofjobdrop\" disabled onchange=\"if(this.selectedIndex!=0) salaryDisable(0); else salaryDisable(1);\"><option value=\"none\">Select</option><option value=\"FullTime\">FullTime</option><option value=\"PartTime\">PartTime</option></select></td>
 </tr>
@@ -287,11 +287,11 @@ if(!empty($_POST['titletext']))
 $title=$_POST['titletext'];
 else $title=0;
 if(!empty($_POST['staffnametext']))
-$lastname=$_POST['staffnametext']; else $lastname=0;
+$lastname=$_POST['staffnametext']; else $lastname='';
 if(!empty($_POST['txtmiddlename']))
-$middle=$_POST['txtmiddlename']; else $middle=0;
+$middle=$_POST['txtmiddlename']; else $middle='';
 if(!empty($_POST['txtfirstname']))
-$firstname=$_POST['txtfirstname']; else $firstname=0;
+$firstname=$_POST['txtfirstname']; else $firstname='';
 if(!empty($_POST['designationdrop']))
 $designation=$_POST['designationdrop']; else $designation=0;
 if(!empty($_POST['typeofjobdrop']))
@@ -353,8 +353,8 @@ $f11=$_POST['contactperson'];
  $f15=$_POST['phone'];
  $f16=$_POST['fax'];
 
-// $con=mysql_connect("192.168.15.26","root","admin");
-// $db=mysql_select_db("heos",$con);
+// // $con=mysql_connect("192.168.15.26","root","admin");
+// // $db=mysql_select_db("heos",$con);
 $queryinsert=mysql_query("SELECT count(*) FROM staffpersonalinformation");
 $attendancecount=mysql_result($queryinsert,0);
 $count=$attendancecount+1;

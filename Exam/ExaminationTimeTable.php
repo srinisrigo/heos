@@ -12,8 +12,8 @@ $xajax->printJavascript();
 <link href="./Images/heoscss.css" rel="stylesheet" type="text/css">
 
 <?php
-        $con=mysql_connect("192.168.15.24","root","admin");
-        $db=mysql_select_db("heos",$con);
+        // $con=mysql_connect("192.168.15.24","root","admin");
+        // $db=mysql_select_db("heos",$con);
 
         print "<form action=\"ExaminationtimeTable.php\" method=\"post\" name=\"ExaminationtimeTable\">
         <div id=\"MainOnload\" align=center><table align=center border=0 cellspacing=1 cellpadding=0>
@@ -66,7 +66,7 @@ $xajax->printJavascript();
         &nbsp;&nbsp;&nbsp;<input type=\"submit\" value=\"Delete\" name=\"deleteButton\" id=\"deleteButton\" class=\"buttonstatic\" onmouseover=\"changeimage(this,'buttonover');\" onmouseout=\"changeimage(this,'buttonstatic');\" onClick=\"return ExamTimeTable_validation();\">
         </td></tr></table></div>
         <br><div id=\"AssignSubject\"></div><br><div id=\"Fillpage\"></div>";
-        mysql_close($con); //return ExamTimeTable_validation();
+        // mysql_close($con); //return ExamTimeTable_validation();
 ?>
 <?php
 
@@ -91,8 +91,8 @@ $xajax->printJavascript();
         if(isset($cat) and strlen($cat) == 6)
         {
         $Deletetablename=$_SESSION['Deletetablename'];
-        $con=mysql_connect("192.168.15.24","root","admin");
-        $db=mysql_select_db("heos",$con);
+        // $con=mysql_connect("192.168.15.24","root","admin");
+        // $db=mysql_select_db("heos",$con);
 
         $result = mysql_list_tables("heos",$con); $TableExhist="false";
         while ($r=mysql_fetch_array($result))

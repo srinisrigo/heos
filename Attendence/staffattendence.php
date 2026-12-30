@@ -29,7 +29,7 @@ print "<form  name=\"Form1\" method=\"post\" enctype=\"multipart/form-data\">
 <table align=center cellspacing=1 cellpadding=0>
 <tr class=\"balanceheaderrow\"><td align=center colspan=5>STAFF ATTENDANCE</td></tr>
 <tr class=\"label\"><td>Department</td><td><select class=\"select\" name=\"course\" id=\"course1\"><option value=\"none\">select</option>";
-$con=mysql_connect("192.168.15.26","root","admin"); $db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.26","root","admin"); // $db=mysql_select_db("heos",$con);
 $rs=mysql_query("select distinct(department) from staffpersonalinformation",$con);
 while($re=mysql_fetch_array($rs)){ $ccode=$re["department"];
 $selcname=mysql_query("select CourseName from coursedetails where CourseCode='$ccode'",$con); $cname=mysql_result($selcname,0);
@@ -47,7 +47,7 @@ if(isset($_POST['btnsubmit'])){
 
 $course=$_POST['course'];
 $date=$_POST['date'];
-$con=mysql_connect("192.168.15.26","root","admin"); $db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.26","root","admin"); // $db=mysql_select_db("heos",$con);
 $atexist=mysql_query("select count(*) from staffattendencemark where date='$date' and coursecode='$course'",$con);;
 if(mysql_result($atexist,0)==0){
 $listcount=mysql_query("select count(*) from staffpersonalinformation where department='$course'",$con);
@@ -124,7 +124,7 @@ if(isset($_POST['btnsave']))
 {
 $course=$_POST['pocourse'];
 $date=$_POST['podate'];
-$con=mysql_connect("192.168.15.26","root","admin"); $db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.26","root","admin"); // $db=mysql_select_db("heos",$con);
 $present =implode('*',$_POST['present']);
 if(!empty($_POST['absent'])){ $absent =implode('*',$_POST['absent']); $leave=implode('*',$_POST['leave']); }
 else { $absent='*'; $leave='*'; }
@@ -139,7 +139,7 @@ $attid=$_POST['attid'];
 $course=$_POST['pocourse'];
 $date=$_POST['podate'];
 
-$con=mysql_connect("192.168.15.26","root","admin"); $db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.26","root","admin"); // $db=mysql_select_db("heos",$con);
 $present =implode('*',$_POST['present']);
 if(!empty($_POST['absent'])){ $absent =implode('*',$_POST['absent']); $leave=implode('*',$_POST['leave']); }
 else { $absent='*'; $leave='*'; }

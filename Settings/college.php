@@ -121,7 +121,7 @@ $mobile1=$_POST['mobile'];
 $phone1=$_POST['phone'];
 $fax1=$_POST['fax'];
 
-//$con=mysql_connect("localhost","root","admin"); $db=mysql_select_db("heos");
+//$con=mysql_connect("localhost","root","admin"); // $db=mysql_select_db("heos");
 $queryforCollegecount=mysql_query("select count(*) from collegedetails where Collegename='$CollegeNameTxt'");
 $Collegecount=mysql_result($queryforCollegecount,0);
 
@@ -170,7 +170,7 @@ function fillPage($page)
 $_SESSION['pagevalueforCollege']=$page;
 $page  = (int) $page;
 $limit = 5;
-//$con=mysql_connect("192.168.15.26","root","admin"); $db=mysql_select_db("heos");
+//// $con=mysql_connect("192.168.15.26","root","admin"); // $db=mysql_select_db("heos");
 $result = mysql_query("select count(*) from collegedetails");
 $total = mysql_result($result, 0);
 $pager  = getPagerData($total, $limit, $page);
@@ -255,7 +255,7 @@ if(isset($cat) and strlen($cat) == 6)
 {
 $CollegeDelete=$_SESSION['$CollegeFordelete'];
 $CollegeArray=array_keys($CollegeDelete);
-//$con=mysql_connect("192.168.15.26","root","admin"); $db=mysql_select_db("heos");
+//// $con=mysql_connect("192.168.15.26","root","admin"); // $db=mysql_select_db("heos");
 $queryCollegedelete=mysql_query("delete from collegedetails where Collegename='$CollegeArray[0]'");
 if($queryCollegedelete) echo "<script type='text/javascript'>alert('Successfully Deleted')</script>";
 $page=$_SESSION['pagevalueforCollege'];
@@ -312,7 +312,7 @@ $f14=$_POST['mobile'];
 $f15=$_POST['phone'];
 $f16=$_POST['fax'];
 
-//$con=mysql_connect("192.168.15.26","root","admin"); $db=mysql_select_db("heos");
+//// $con=mysql_connect("192.168.15.26","root","admin"); // $db=mysql_select_db("heos");
 $queryCollegeUpdate=mysql_query("update collegedetails set Templatedesign='$ETemplateDesign',Letterheaddimensions='$ELetterHeadDimmension',Location='$ELocation',Address='$Address',CountryID='$ECountryId',website='$EWebsite',noofslots='$Enoofslots' where Collegename='$ECollegeNameTxt'");
 
 $delcon=mysql_query("delete from contactdetails where recordid='$Ecollegeid' and tablename='collegedetails'");
@@ -337,7 +337,7 @@ function editFill()
 {
 $page=$_SESSION['pagevalueforCollege'];
 $limit = 5;
-//$con=mysql_connect("192.168.15.26","root","admin"); $db=mysql_select_db("heos");
+//// $con=mysql_connect("192.168.15.26","root","admin"); // $db=mysql_select_db("heos");
 $result = mysql_query("select count(*) from collegedetails");
 $total = mysql_result($result, 0);
 $pager  = getPagerData($total, $limit, $page);
@@ -417,7 +417,7 @@ print "</select></td></tr>
 
 <tr class='label'><td>Location</td><td><input type='text' value='$Location' name='ELocation' id='ELocation'></td><td>Country</td><td><select name='ECountryCodeCom' id='ECountryCodeCom' class='citizen'>
 <option  value='select'>Select</option>";
-//$con=mysql_connect("192.168.15.26","root","admin"); $db=mysql_select_db("heos");
+//// $con=mysql_connect("192.168.15.26","root","admin"); // $db=mysql_select_db("heos");
 $sqlE ="select CountryId,CountryName from countrydetails order by CountryName";
 $rsE=mysql_query($sqlE);
 
@@ -493,7 +493,7 @@ print"<body onload='document.CollegeDetails.CollegeNameTxt.focus()'>
 </tr>
 <tr><td>Location</td><td><input type='text' value='' name='Location' id='Location'></td><td>Country</td><td><select name='CountryCodeCom' id='CountryCodeCom' class='citizen'>
 <option value='--Select--'>--Select--</option>";
-//$con=mysql_connect("192.168.15.26","root","admin"); $db=mysql_select_db("heos");
+//// $con=mysql_connect("192.168.15.26","root","admin"); // $db=mysql_select_db("heos");
 $sql ="select CountryId,CountryName from countrydetails order by CountryName";
 $rs=mysql_query($sql);
 while($Combo=mysql_fetch_array($rs))

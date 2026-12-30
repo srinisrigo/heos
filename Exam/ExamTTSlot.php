@@ -18,8 +18,8 @@ EXAM TIME TABLE SLOT DETAILS</td></tr><tr class=\"label\">
                 <td>Exam Name</td><td>
                 <select name=\"ExamNameTxt\" id=\"ExamNameTxt\">
                 <option value=\"None\">--Select--</option>";
-                $con=mysql_connect("192.168.15.24","root","admin");
-                $db=mysql_select_db("heos",$con);
+                // $con=mysql_connect("192.168.15.24","root","admin");
+                // $db=mysql_select_db("heos",$con);
                 $queryselectExmName="select ExamName,ExamNameId from examnames order by ExamName";
                 $queryselectExmNameexec=mysql_query($queryselectExmName,$con);
                 while($Fetch=mysql_fetch_array($queryselectExmNameexec))
@@ -116,8 +116,8 @@ EXAM TIME TABLE SLOT DETAILS</td></tr><tr class=\"label\">
            $FromTime=trim($_POST['FromTime']);
            $ToTime=trim($_POST['ToTime']);
 
-           $con=mysql_connect("192.168.15.24","root","admin");
-           $db=mysql_select_db("heos",$con);
+           // $con=mysql_connect("192.168.15.24","root","admin");
+           // $db=mysql_select_db("heos",$con);
            $queryforExmSlotcount=mysql_query("select count(*) from examttslot where ExamNameId='$ExamNameTxt' and SlotName='$SlotNameTxt'",$con);
            $ExamSlotcount=mysql_result($queryforExmSlotcount,0);
 
@@ -144,8 +144,8 @@ EXAM TIME TABLE SLOT DETAILS</td></tr><tr class=\"label\">
            $_SESSION['pagevalueForExmTTSlot']=$page;
            $page  = (int) $page;
            $limit = 10;
-           $con=mysql_connect("192.168.15.24","root","admin");
-           $db=mysql_select_db("heos",$con);
+           // $con=mysql_connect("192.168.15.24","root","admin");
+           // $db=mysql_select_db("heos",$con);
            $result =mysql_query("select count(*) from examttslot",$con);
            $total = mysql_result($result, 0);
            $pager  = getPagerData($total, $limit, $page);
@@ -241,8 +241,8 @@ EXAM TIME TABLE SLOT DETAILS</td></tr><tr class=\"label\">
         {
                 $page=$_SESSION['pagevalueForExmTTSlot'];
                 $limit = 10;
-                $con=mysql_connect("192.168.15.24","root","admin");
-                $db=mysql_select_db("heos",$con);
+                // $con=mysql_connect("192.168.15.24","root","admin");
+                // $db=mysql_select_db("heos",$con);
 
                 $result =mysql_query("select count(*) from examttslot",$con);
                 $total = mysql_result($result, 0);
@@ -284,8 +284,8 @@ EXAM TIME TABLE SLOT DETAILS</td></tr><tr class=\"label\">
                                 <td name=d[] value=\"$sno\">$sno</td>
                                 <td><select name=\"EExamName\" id=\"EExamName\">
                                 <option selected value=\"$ExamNameId\">$ExamName</option>  \n";
-                                $con=mysql_connect("192.168.15.24","root","admin");
-                                $db=mysql_select_db("heos",$con);
+                                // $con=mysql_connect("192.168.15.24","root","admin");
+                                // $db=mysql_select_db("heos",$con);
                                 $sql ="select ExamName,ExamNameId from examnames order by ExamName";
                                 $rs=mysql_query($sql,$con);
 
@@ -375,8 +375,8 @@ EXAM TIME TABLE SLOT DETAILS</td></tr><tr class=\"label\">
                 $ForUpdarray=array_keys($ForUpdate);
                 $DatasUpd = explode("_", $ForUpdarray[0]);
 
-                $con=mysql_connect("192.168.15.24","root","admin");
-                $db=mysql_select_db("heos",$con);
+                // $con=mysql_connect("192.168.15.24","root","admin");
+                // $db=mysql_select_db("heos",$con);
                 $queryforExmTTslotcount=mysql_query("select count(*) from examttslot where ExamNameId='$EExamName' and SlotName='$ESlotName' and SlotId<>'$DatasUpd[0]'",$con);
                 $ExmSlotcount=mysql_result($queryforExmTTslotcount,0);
 
@@ -421,8 +421,8 @@ EXAM TIME TABLE SLOT DETAILS</td></tr><tr class=\"label\">
                 $ExmTTSlotarray=array_keys($ExmTtSlotDelete);
                 $Datas = explode("_", $ExmTTSlotarray[0]);
 
-                $con=mysql_connect("192.168.15.24","root","admin");
-                $db=mysql_select_db("heos",$con);
+                // $con=mysql_connect("192.168.15.24","root","admin");
+                // $db=mysql_select_db("heos",$con);
 
                 $queryforExmName=mysql_query("select count(ExamNameId) from arreardetails where ExamNameId='$Datas[0]'",$con);
                 $ArrearTable=mysql_result($queryforExmName,0);

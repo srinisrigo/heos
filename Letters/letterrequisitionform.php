@@ -26,8 +26,8 @@
         <tr><td><input type=\"checkbox\" name=\"radio1\" value=\"ON\">Part-time work</td>
         <td><input type=\"checkbox\" name=\"others1\" value=\"Others\" onClick=\"return agree(this);\">Others(please specify)</td><td><input type=\"text\" name=\"others\" id=\"others\" value=\"\"></td></tr></table>";
 
-        $con=mysql_connect("192.168.15.24","root","admin");
-        $db=mysql_select_db("heos",$con);
+        // $con=mysql_connect("192.168.15.24","root","admin");
+        // $db=mysql_select_db("heos",$con);
         $rs1=mysql_query("select studentregistration.studentidno,studentregistration.intake,studentregistration.studentfirstname,studentregistration.studentsurname,studentregistration.citizenof,studentregistration.dateofbirth,studentregistration.course,studentinformationname.corraddress,studentinformationname.corrpostcode,studentinformationname.corrphoneno,studentinformationname.permaddress,studentregistration.email from studentregistration,studentinformationname where studentinformationname.studentidno = studentregistration.studentidno;",$con);
         while($res1=mysql_fetch_array($rs1))
         {
@@ -68,8 +68,8 @@
                 $Dat3=date('Y-m-d',strtotime($Date3));
                 $sysdate=date('d-M-Y');
                 $Dat4=date('Y-m-d',strtotime($Date4));
-                $con=mysql_connect("192.168.15.24","root","admin");
-                $db=mysql_select_db("heos",$con);
+                // $con=mysql_connect("192.168.15.24","root","admin");
+                // $db=mysql_select_db("heos",$con);
 
               // $queryinsert=mysql_query("insert into letterrequisitionform values('0','$radio1','$Dat2','$Dat3','$country','$purposeofvisit','$abroad','$Dat4')",$con);
 

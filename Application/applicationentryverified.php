@@ -6,8 +6,8 @@ $objResponse =& new xajaxResponse();
 $objResponse->addScript("document.getElementById('coun').selectedIndex==0;");
 if($plica!="Select"){
 $objResponse =& new xajaxResponse();
-$con=mysql_connect("192.168.15.24","root","admin");
-$db=mysql_select_db("heos");
+// $con=mysql_connect("192.168.15.24","root","admin");
+// $db=mysql_select_db("heos");
 $ab=mysql_query("select count(*) from applicantdetails where intake='$plica' AND emailsr='0'  AND applicationentryverified='0' AND remarksforentry=''");
 if(mysql_result($ab,0)==0){
 $application="<br><table align=center border=0 cellspacing=1 cellpadding=0><tr><td>No Applications Found In Selected Intake</td></tr></table>";
@@ -60,8 +60,8 @@ function course($applica,$plica)
 {
 if($applica!="Select"){
 $objResponse =& new xajaxResponse();
-$con=mysql_connect("192.168.15.24","root","admin");
-$db=mysql_select_db("heos");
+// $con=mysql_connect("192.168.15.24","root","admin");
+// $db=mysql_select_db("heos");
 $ab=mysql_query("select count(*) from applicantdetails where intake='$plica' AND course='$applica' AND emailsr='0'  AND applicationentryverified='0' AND remarksforentry=''");
 if(mysql_result($ab,0)==0){
 $application="<br><table align=center border=0 cellspacing=1 cellpadding=0><tr><td>No Applications Found In Selected Intake</td></tr></table>";
@@ -146,8 +146,8 @@ print"<form action=\"applicationentryverified.php\" method=\"post\" name=\"appli
 <tr><td>Intake</td>
 <td><select name=\"intake\" id=\"intake\" onchange=\"return xajax_StuApp(this.value,document.getElementById('coun').value);\">
 <option value=\"Select\">--Select--</option>";
-$con=mysql_connect("192.168.15.24","root","admin");
-$db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.24","root","admin");
+// $db=mysql_select_db("heos",$con);
 $sel=mysql_query("select Intake from cohortdetails");
 while($ar=mysql_fetch_array($sel))
 {
@@ -173,8 +173,8 @@ print"<br><table align=center border=0 cellspacing=0 cellpadding=0><tr><td><inpu
 
 if(isset($_POST['send']))
 {
-$con=mysql_connect("192.168.15.24","root","admin");
-$db=mysql_select_db("heos");
+// $con=mysql_connect("192.168.15.24","root","admin");
+// $db=mysql_select_db("heos");
 $chk=$_POST['check'];
 $remar=$_POST['remarks'];
 foreach($chk as $k=>$value){ $appid=$value;

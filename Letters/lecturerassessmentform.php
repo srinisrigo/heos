@@ -13,8 +13,8 @@
         <tr><td>Level :</td><td><input type=\"text\" name=\"level\" id=\"level\"></td></tr>
 
         <table align=\"center\" border=0 cellspacing=1 cellpadding=0><tr><br><td colspan=\"6\"><b><u><i>To be marked by assessor only</i></u></b></td></tr>";
-        $con=mysql_connect("192.168.15.24","root","admin");
-        $db=mysql_select_db("heos",$con);
+        // $con=mysql_connect("192.168.15.24","root","admin");
+        // $db=mysql_select_db("heos",$con);
         $select=mysql_query("select assessmentname from lecturerassessment",$con);
         $var=1; $no=0;
         print "<tr><td>S.No.</td><td>Details</td><td>Marks out of 10</td></tr>";
@@ -44,8 +44,8 @@
                 $count=mysql_result($ex1,0);
                 $sysdate=date('d-M-Y');
                 $Dat1=date('Y-m-d',strtotime($sysdate));
-                $con=mysql_connect("192.168.15.24","root","admin");
-                $db=mysql_select_db("heos",$con);
+                // $con=mysql_connect("192.168.15.24","root","admin");
+                // $db=mysql_select_db("heos",$con);
                 for($i=0;$i<$count;$i++)
                  {
                      $queryinsert=mysql_query("insert into lecturerassessmentform values('0','$lecturername','$subject','$level','$details[$i]','$marks[$i]','$other','$assessed','$Dat1','','','')",$con);

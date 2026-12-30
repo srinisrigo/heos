@@ -38,8 +38,8 @@ function agree(check){
         <table align=center cellspacing=1 cellpadding=0><tr><br><tr><td>Data Protection Acts 1998:</td></tr>
         <tr><td><textarea rows=1 cols=100 readonly wrap=\"on\">(Name of College)......... may share this information with other organisations required under the laws of UK, Department for Education and Skills (Dfes), Home Office, sponser/guardian/parents and University.</textarea></td></tr></table>
         <table align=\"center\" border=0 cellspacing=1 cellpadding=0><tr><br><td colspan=\"6\"><b>Student Details:</b></td></tr>";
-        $con=mysql_connect("192.168.15.24","root","admin");
-        $db=mysql_select_db("heos",$con);
+        // $con=mysql_connect("192.168.15.24","root","admin");
+        // $db=mysql_select_db("heos",$con);
         $rs1=mysql_query("select studentregistration.studentidno,studentregistration.studentfirstname,studentregistration.studentsurname,studentregistration.course,studentinformationname.corraddress,studentinformationname.corrpostcode,studentinformationname.corrphoneno,studentregistration.email from studentregistration,studentinformationname where studentinformationname.studentidno = studentregistration.studentidno;",$con);
         while($res1=mysql_fetch_array($rs1))
         {

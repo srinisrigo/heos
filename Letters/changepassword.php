@@ -17,8 +17,8 @@ function addOption(selectId,txt, val)
         print "<form action=\"changepassword.php\" method=\"post\" name=\"changepassword\" enctype=\"multipart/form-data\">
         <table align=\"center\" border=0 cellspacing=1 cellpadding=0><tr><td align=\"center\" colspan=\"6\">
         <b>Change Password</b></td></tr>";
-        $con=mysql_connect("192.168.15.24","root","admin");
-        $db=mysql_select_db("heos",$con);
+        // $con=mysql_connect("192.168.15.24","root","admin");
+        // $db=mysql_select_db("heos",$con);
         $rs1=mysql_query("select studentidno from studentregistration;",$con);
         while($res1=mysql_fetch_array($rs1))
         {
@@ -39,8 +39,8 @@ function addOption(selectId,txt, val)
         $currentpassword=$_POST['currentpassword'];
         $newpassword=$_POST['newpassword'];
         $cnewpassword=$_POST['cnewpassword'];
-        $con=mysql_connect("192.168.15.24","root","admin");
-        $db=mysql_select_db("heos",$con);
+        // $con=mysql_connect("192.168.15.24","root","admin");
+        // $db=mysql_select_db("heos",$con);
         $rs2=mysql_query("select password from studentregistration;",$con);
         while($res2=mysql_fetch_array($rs2))
         {

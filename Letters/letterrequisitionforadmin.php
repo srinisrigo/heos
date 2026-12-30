@@ -15,8 +15,8 @@
 <?php
         print "<form action=\"letterrequisitionform.php\" method=\"post\" name=\"letterrequisitionform\" enctype=\"multipart/form-data\">
         <table align=\"center\" border=0 cellspacing=1 cellpadding=0><tr><td align=\"center\" colspan=\"6\"><b>LETTER REQUISITION FORM</b></td></tr>";
-        $con=mysql_connect("192.168.15.24","root","admin");
-        $db=mysql_select_db("heos",$con);
+        // $con=mysql_connect("192.168.15.24","root","admin");
+        // $db=mysql_select_db("heos",$con);
         $rs1=mysql_query("select studentregistration.studentidno,studentregistration.intake,studentregistration.studentfirstname,studentregistration.studentsurname,studentregistration.citizenof,studentregistration.dateofbirth,studentregistration.course,studentinformationname.corraddress,studentinformationname.corrpostcode,studentinformationname.corrphoneno,studentinformationname.permaddress,studentregistration.email from studentregistration,studentinformationname where studentinformationname.studentidno = studentregistration.studentidno;",$con);
         while($res1=mysql_fetch_array($rs1))
         {

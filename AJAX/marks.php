@@ -413,7 +413,7 @@ require_once(dirname(__FILE__) . '/xajax.inc.php');
                                 $Cname=$res["CourseName"];
                                 $objResponse->addScript("addOption('ccode','" . $Cname . "','" . $name . "');");
                         }
-                        mysql_close($con);
+                        // mysql_close($con);
                 }
                 else
                 {
@@ -456,7 +456,7 @@ require_once(dirname(__FILE__) . '/xajax.inc.php');
                                 $j=$i+1;
                                 $objResponse->addScript("addOption('TermNo','" . $j . "','" . $j . "');");
                         }
-                        mysql_close($con);
+                        // mysql_close($con);
                 }
                 else
                 {
@@ -665,7 +665,7 @@ require_once(dirname(__FILE__) . '/xajax.inc.php');
                 $ccode=$_SESSION['CourseCode'];
                 $newtablename=$_SESSION['tablename'];
                 $TermNo=$_SESSION['TermNo'];
-                 $db=mysql_select_db("heos");
+                 // $db=mysql_select_db("heos");
                 $queryCourseDelete=mysql_query("delete from $newtablenameDel where ExamId='$ExamId'",$con);
                 $objResponse->addScript("alert(\"Deleted Successfully\");");
 
@@ -742,7 +742,7 @@ require_once(dirname(__FILE__) . '/xajax.inc.php');
 
                                 $objResponse->addScript("addOption('ccode','" . $name . "','" . $Code . "');");
                         }
-                        mysql_close($con);
+                        // mysql_close($con);
                 }
                 else
                 {

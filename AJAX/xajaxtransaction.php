@@ -498,7 +498,7 @@ for($i=1;$i<=$tw;$i++) if($i!=$week) $allweeks=$allweeks."<td><input type=\"chec
 $allweeks=$allweeks."</tr></table>";               //echo $allweeks;  onClick=\"return xajax_setSlotrepeat(this.checked,'0');\"
 $objResponse->addScript("document.getElementById('nextWeeks').innerHTML='$allweeks';");
 }
-mysql_close($con);
+// mysql_close($con);
 return $objResponse->getXML();
 }
 

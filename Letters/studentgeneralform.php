@@ -17,8 +17,8 @@ function closepopup()
 <?php
         print "<form action=\"studentgeneralform.php\" method=\"post\" name=\"studentgeneralform\">
         <table align=\"center\" border=0 cellspacing=1 cellpadding=0><tr><td align=\"center\" colspan=\"6\"><b>STUDENT GENERAL FORM</b></td></tr>";
-        $con=mysql_connect("192.168.15.24","root","admin");
-        $db=mysql_select_db("heos",$con);
+        // $con=mysql_connect("192.168.15.24","root","admin");
+        // $db=mysql_select_db("heos",$con);
         $rs1=mysql_query("select studentgeneralformforstud.studentidno,studentregistration.studentfirstname,studentregistration.studentsurname,studentregistration.course,studentinformationname.corraddress,studentinformationname.corrpostcode,studentinformationname.corrphoneno,studentregistration.email,studentgeneralformforstud.query,studentgeneralformforstud.staffname,studentgeneralformforstud.feedback from studentregistration,studentinformationname,studentgeneralformforstud where studentinformationname.studentidno = studentregistration.studentidno = studentgeneralformforstud.studentidno;",$con);
         while($res1=mysql_fetch_array($rs1))
         {
@@ -53,8 +53,8 @@ function closepopup()
                 if(!empty($_POST['radio2'])) $studentsatisfactorly=$_POST['radio2']; else $studentsatisfactorly=0;
                 $Date1=$_POST['Date1'];
                 $Dat1=date('Y-m-d',strtotime($Date1));
-                $con=mysql_connect("192.168.15.24","root","admin");
-                $db=mysql_select_db("heos",$con);
+                // $con=mysql_connect("192.168.15.24","root","admin");
+                // $db=mysql_select_db("heos",$con);
                 $queryinsert=mysql_query("update studentgeneralformforstud SET finaloutcome='$finaloutcome',studentsatisfactorly='$studentsatisfactorly',checkeddate='$Dat1',STATUS='1' where studentidno='$studentidno'",$con);
                 echo "<script text/javascript>window.close();</script>";
         }

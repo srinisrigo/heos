@@ -19,8 +19,8 @@ function closepopup()
 <?php
         print "<form action=\"appealsadmin.php\" method=\"post\" name=\"appealsadmin\" enctype=\"multipart/form-data\">
         <table align=\"center\" border=0 cellspacing=1 cellpadding=0><tr><td align=\"center\" colspan=\"6\"><b>APPEALS FORM</b></td></tr>";
-        $con=mysql_connect("192.168.15.24","root","admin");
-        $db=mysql_select_db("heos",$con);
+        // $con=mysql_connect("192.168.15.24","root","admin");
+        // $db=mysql_select_db("heos",$con);
         $select=mysql_query("select studentregistration.studentidno,studentregistration.studentfirstname,studentregistration.studentsurname,studentregistration.course,studentregistration.intake,studentinformationname.corraddress,studentinformationname.corrpostcode from studentregistration,studentinformationname where studentregistration.studentidno=studentinformationname.studentidno",$con);
         while($res=mysql_fetch_array($select))
         {

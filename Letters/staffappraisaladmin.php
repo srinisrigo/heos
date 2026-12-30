@@ -35,8 +35,8 @@
 <?php
         print "<form action=\"staffappraisaladmin.php\" method=\"post\" name=\"staffappraisaladmin\" enctype=\"multipart/form-data\">
         <table align=\"center\" border=0 cellspacing=1 cellpadding=0><tr><td align=\"center\" colspan=\"6\"><b>STAFF APPRAISAL FORM</b></td></tr>";
-        $con=mysql_connect("192.168.15.24","root","admin");
-        $db=mysql_select_db("heos",$con);
+        // $con=mysql_connect("192.168.15.24","root","admin");
+        // $db=mysql_select_db("heos",$con);
         $rs1=mysql_query("select nameofappraise,posttitle,dateofappointment,nameofappraiser,place,dateofappraisal,time,activities,helped,achievement,suggest,outline,otherissues,dateofapplication from staffappraisal;",$con);
         while($res1=mysql_fetch_array($rs1))
         {
@@ -101,8 +101,8 @@
                 $responsibility=$_POST['responsibility'];
                 $resources=$_POST['resources'];
                 $targetdate1=$_POST['targetdate'];
-                $con=mysql_connect("192.168.15.24","root","admin");
-                $db=mysql_select_db("heos",$con);
+                // $con=mysql_connect("192.168.15.24","root","admin");
+                // $db=mysql_select_db("heos",$con);
 
                 $updatestaffappraisal=mysql_query("update staffappraisal set appraisercomment='$appraisercomment',appraiserlist='$appraiserlist',additionalcomments='$additionalcomments',actionplan='$actionplan',checkeddate='$Dat1',STATUS='1'",$con);
                 echo "<script text/javascript>window.close();</script>";

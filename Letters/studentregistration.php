@@ -3,8 +3,8 @@ require_once(dirname(__FILE__) . '/xajax.inc.php');
 function setLevel($course)
 {
         $objResponse =& new xajaxResponse();
-        $con=mysql_connect("192.168.15.24","root","admin");
-        $db=mysql_select_db("heos",$con);
+        // $con=mysql_connect("192.168.15.24","root","admin");
+        // $db=mysql_select_db("heos",$con);
         $sql="SELECT distinct CourseId,CourseName FROM coursedetails WHERE CourseLevel='$course'";
         $rs=mysql_query($sql,$con);
         $objResponse->addscript("document.getElementById('CourseId').options.length=0;");
@@ -69,8 +69,8 @@ return false;
         <b>Student Registration Document</b></td></tr>
         <tr><td>Student First Name :</td><td><input type=\"text\" name=\"studentfirstname\" id=\"studentfirstname\"></td><td>Student Last Name :</td><td><input type=\"text\" name=\"studentlastname\" id=\"studentlastname\"></td>
         <td>Level of Course :</td><td><select size=\"1\" name=\"level1\" id=\"level1\" onChange=\"return xajax_setLevel(this.value);\"><option value=\"value1\">--Select--</option>";
-        $con=mysql_connect("192.168.15.24","root","admin");
-        $db=mysql_select_db("heos",$con);
+        // $con=mysql_connect("192.168.15.24","root","admin");
+        // $db=mysql_select_db("heos",$con);
         $sql="select recordid,levelname from levelmaster";
         $rs=mysql_query($sql,$con);
         while($res1=mysql_fetch_array($rs))
@@ -82,8 +82,8 @@ return false;
         print "</select></td></tr>
         <tr><td> Course Name :</td><td><select size=\"1\" name=\"CourseId\" id=\"CourseId\"><option value=\"--Select--\">--Select--</option>"; print "</select></td>
         <td>Intake :</td><td><select size=\"1\" name=\"Intake\" id=\"Intake\"><option value=\"value1\">--Select--</option>";
-        $con=mysql_connect("192.168.15.24","root","admin");
-        $db=mysql_select_db("heos",$con);
+        // $con=mysql_connect("192.168.15.24","root","admin");
+        // $db=mysql_select_db("heos",$con);
         $sql="select CohortID,Intake from cohortdetails";
         $rs=mysql_query($sql,$con);
         while($res1=mysql_fetch_array($rs))
@@ -145,8 +145,8 @@ if(isset($_POST['submitButton']))
          $sponsorteleno=$_POST['sponsorteleno']; $sponsormobileno=$_POST['sponsormobileno']; $sponsorsemail=$_POST['sponsorsemail'];
          $contectname=$_POST['contectname'];  $contectaddress=$_POST['contectaddress']; $contectpostcode=$_POST['contectpostcode'];
          $contectteleno=$_POST['contectteleno']; $contectmobileno=$_POST['contectmobileno']; $contectsemail=$_POST['contectsemail'];
-         $con=mysql_connect("192.168.15.24","root","admin");
-         $db=mysql_select_db("heos",$con);
+         // $con=mysql_connect("192.168.15.24","root","admin");
+         // $db=mysql_select_db("heos",$con);
 
          $count=mysql_query("select recordid from studentregistration",$con);
          while($a=mysql_fetch_array($count)) $exist=$a['recordid'];   $existt=$exist+1;

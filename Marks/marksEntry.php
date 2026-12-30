@@ -30,7 +30,7 @@ function setMrklistcancel(){ document.getElementById('stulist').innerHTML=""; }
 </head>
 <body>
 <?php
-$con=mysql_connect("192.168.15.26","root","admin"); $db=mysql_select_db('heos');
+// $con=mysql_connect("192.168.15.26","root","admin"); $db=mysql_select_db('heos');
 print "<form method=\"post\">
 <table align=center cellspacing=1 cellpadding=0>
 <tr class=\"label\"><td>Exam Name</td><td><select class=\"select\" name=\"exname\" id=\"exname\" onChange=\"\"><option value=\"none\">select</option>";

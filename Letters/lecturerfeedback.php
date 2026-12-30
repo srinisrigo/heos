@@ -17,8 +17,8 @@
       if(isset($_POST['add']))
       {
          $feedback=$_POST['feedback'];
-         $con=mysql_connect("192.168.15.24","root","admin");
-         $db=mysql_select_db("heos",$con);
+         // $con=mysql_connect("192.168.15.24","root","admin");
+         // $db=mysql_select_db("heos",$con);
          if($feedback=="")
            echo "Please Enter data";
          else
@@ -29,8 +29,8 @@
  if(isset($_POST['delete']))
         {
                 $feedback=$_POST['feedback'];
-                $con=mysql_connect("192.168.15.24","root","admin");
-                $db=mysql_select_db("heos",$con);
+                // $con=mysql_connect("192.168.15.24","root","admin");
+                // $db=mysql_select_db("heos",$con);
               //  echo "<script langauge=\"javascript\">var result=confirm('Are You Sure Want to Delete');if(result){val='delete';self.location='lecturerfeedback.php?cat=' + val;}else{val='dontdelete';self.location='lecturerfeedback.php?cat=' + val;}</script>";
                 $querydelete=mysql_query("delete from lecturerfeedback where feedbackname='$feedback'",$con);
                // echo "<script type=\"text/javascript\">alert(\"Successfully Deleted\")</script>";

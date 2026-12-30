@@ -140,7 +140,7 @@ $payaccountnumtxt1=trim($_POST['payaccountnumtxt1']);
 $supplierModeOfPayComb=trim($_POST['supplierModeOfPayComb']);
 $payswiftcodetxt=trim($_POST['payswiftcodetxt']);
 
-$con=mysql_connect("192.168.15.24","root","admin"); $db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.24","root","admin"); // $db=mysql_select_db("heos",$con);
 $query=mysql_query("select count(supplierid) from supplierdetails where supplierid='$supplierid'",$con);
 $CustomerCount=mysql_result($query,0);
 
@@ -178,7 +178,7 @@ function fillPage($page)
 $_SESSION['pagevalueforcsupplier']=$page;
 $page  = (int) $page;
 $limit = 5;
-$con=mysql_connect("192.168.15.24","root","admin"); $db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.24","root","admin"); // $db=mysql_select_db("heos",$con);
 $result = mysql_query("select count(*) from supplierdetails",$con);
 $total = mysql_result($result, 0);
 $pager  = getPagerData($total, $limit, $page);
@@ -260,8 +260,8 @@ if(isset($cat) and strlen($cat) == 6)
 {
 $Customerfordelete=$_SESSION['Customerfordelete'];
 $Customerarray=array_keys($Customerfordelete);
-$con=mysql_connect("192.168.15.24","root","admin");
-$db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.24","root","admin");
+// $db=mysql_select_db("heos",$con);
 
 $queryforCustIDcount1exec=mysql_query("select count(*) from purchase where customerid='$Customerarray[0]'",$con);
 $purchaseTable=mysql_result($queryforCustIDcount1exec,0);
@@ -302,7 +302,7 @@ $page=$_SESSION['pagevalueforcsupplier'];
 
 if(isset($_POST['btnupdate']))
 {
-$con=mysql_connect("192.168.15.24","root","admin"); $db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.24","root","admin"); // $db=mysql_select_db("heos",$con);
 
 $supplierid=(trim($_POST['supplierid']));
 $suppliername=trim($_POST['suppliername']);
@@ -348,7 +348,7 @@ function editFill()
 {
 $page=$_SESSION['pagevalueforcsupplier'];
 $limit = 5;
-$con=mysql_connect("192.168.15.24","root","admin"); $db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.24","root","admin"); // $db=mysql_select_db("heos",$con);
 $result = mysql_query("select count(*) from supplierdetails",$con);
 $total = mysql_result($result, 0);
 $pager  = getPagerData($total, $limit, $page);
@@ -481,7 +481,7 @@ print "<tr>
 
 function MainForm()
 {
-$con=mysql_connect("192.168.15.24","root","admin"); $db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.24","root","admin"); // $db=mysql_select_db("heos",$con);
 print"<form action=\"supplierdetails.php\" method=\"post\" name=\"SupplierDetails\">
 <table id=\"maintable\" border=0 cellspacing=1 cellpadding=0>
 <tr><th colspan=4>Supplier Details</th></tr><tr>

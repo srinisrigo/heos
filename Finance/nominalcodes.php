@@ -65,7 +65,7 @@ if(isset($_POST['btnsubmit']))
 {
 $nominalcode=$_POST['nominalcode'];
 $nominalname=$_POST['nominalname'];
-$con=mysql_connect("192.168.15.24","root","admin"); $db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.24","root","admin"); // $db=mysql_select_db("heos",$con);
 $queryscreencount=mysql_query("select count(nominalcode) from nominalcodes where nominalcode='$nominalcode'",$con);
 $screencount=mysql_result($queryscreencount,0);
 
@@ -89,8 +89,8 @@ function fillpage($page)
 $_SESSION['pagevalueforscreenmaster']=$page;
 $page  = (int) $page;
 $limit = 10;
-$con=mysql_connect("192.168.15.24","root","admin");
-$db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.24","root","admin");
+// $db=mysql_select_db("heos",$con);
 $result = mysql_query("select count(*) from nominalcodes",$con);
 $total = mysql_result($result, 0);
 $pager  = getPagerData($total, $limit, $page);
@@ -159,7 +159,7 @@ function editfill()
 {
 $page=$_SESSION['pagevalueforscreenmaster'];
 $limit = 10;
-$con=mysql_connect("192.168.15.24","root","admin"); $db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.24","root","admin"); // $db=mysql_select_db("heos",$con);
 $result =mysql_query("select count(*) from nominalcodes",$con);
 $total = mysql_result($result, 0);
 $pager  = getPagerData($total, $limit, $page);
@@ -223,7 +223,7 @@ $screenname=$_POST['screenname'][0];
 $screenidarray=array();
 $screenidarray=array_keys($screenidforupdate);
 $screenid=$screenidarray[0];
-$con=mysql_connect("192.168.15.24","root","admin"); $db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.24","root","admin"); // $db=mysql_select_db("heos",$con);
 $queryScreenupdate=mysql_query("update nominalcodes set nominalname='$screenname' where nominalcode='$screenid'",$con);
 if($queryScreenupdate) echo "<script langauge=\"javascript\">alert('Updated Successfully!')</script>";
 $page=$_SESSION['pagevalueforscreenmaster'];
@@ -252,7 +252,7 @@ if(isset($cat) and strlen($cat) == 6)
 {
 $screendelete=$_SESSION['screenfordelete'];
 $screenarray=array_keys($screendelete);
-$con=mysql_connect("192.168.15.24","root","admin"); $db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.24","root","admin"); // $db=mysql_select_db("heos",$con);
 $queryscreendelete=mysql_query("delete from nominalcodes where nominalcode='$screenarray[0]'",$con);
 if($queryscreendelete) echo "<script langauge=\"javascript\">alert('Successfully Deleted!')</script>";
 $page=$_SESSION['pagevalueforscreenmaster'];

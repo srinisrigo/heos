@@ -4,13 +4,13 @@
 function setCourses($level){
 $objResponse =& new xajaxResponse();
 if($level!='select'){
-$con=mysql_connect("192.168.15.26","root","admin"); $db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.26","root","admin"); // $db=mysql_select_db("heos",$con);
 $rs=mysql_query("select * from coursedetails where LevelOfTheCourse='$level' order by CourseName",$con);
 $objResponse->addscript("document.getElementById('course1').options.length=0;");
 $objResponse->addScript("addOption('course1','select','none');");
 while($re=mysql_fetch_array($rs)){ $ccode=$re["CourseCode"]; $cname=$re["CourseName"];
 $objResponse->addScript("addOption('course1','" . $cname . "','" . $ccode . "');");     }
-mysql_close($con); }
+// mysql_close($con); }
 return $objResponse->getXML();
 }
 
@@ -20,7 +20,7 @@ if($date==''){ $objResponse->addScript("document.getElementById('date1').focus()
 $objResponse->addScript("document.getElementById('course1').selectedIndex=0;"); return $objResponse->getXML(); }
 if($intake=='select'){ $objResponse->addScript("document.getElementById('intake').focus();");
 $objResponse->addScript("document.getElementById('course1').selectedIndex=0;"); return $objResponse->getXML(); }
-$con=mysql_connect("192.168.15.26","root","admin"); $db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.26","root","admin"); // $db=mysql_select_db("heos",$con);
 $rs=mysql_query("select distinct(Section) from sectionmaster where CourseCode='$course' and Intake='$intake' order by Section",$con);
 $objResponse->addscript("document.getElementById('section1').options.length=0;");
 $objResponse->addScript("addOption('section1','select','select');");
@@ -43,7 +43,7 @@ function setSubject($date,$intake,$course,$section,$term,$slot){
 $objResponse =& new xajaxResponse();
 if($slot=='select'){ $objResponse->addScript("document.getElementById('slot1').focus();");
 return $objResponse->getXML(); }
-$con=mysql_connect("192.168.15.26","root","admin"); $db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.26","root","admin"); // $db=mysql_select_db("heos",$con);
 $rs=mysql_query("select TimeTableName from timetablesettings where CourseCode='$course'and Intake='$intake'",$con);
 $ttname=mysql_result($rs,"TimeTableName");
 $selecttables = mysql_list_tables("heos");
@@ -102,14 +102,14 @@ print "<form method=\"post\">
 <tr class=\"balanceheaderrow\"><td align=center colspan=4>Student Attendence</td></tr>
 <tr class=\"label\"><td>Attendance Date</td><td><input class=\"date\" type=\"text\" size=\"9\" readonly name=\"date\" id=\"date1\"><A href=\"javascript:NewCal('date1','yyyymmdd')\"><img src='./Images/Cal.gif' width='18' height='20' border='0'></A></td>
 <td>Select Intake</td><td><select class=\"select\" name=\"intake\" id=\"intake\"><option value=\"select\">select</option>";
-$con=mysql_connect("192.168.15.26","root","admin"); $db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.26","root","admin"); // $db=mysql_select_db("heos",$con);
 $rs=mysql_query("select distinct(Intake) from timetablesettings",$con);
 while($re=mysql_fetch_array($rs)){ $intake=$re["Intake"]; echo"<option value=\"$intake\">$intake</option>"; }
 print "</select></td></tr>
 <tr class=\"label\"><td>Level of Course</td><td><select size=\"1\" name=\"levelcom\" id=\"level1\" onChange=\"return xajax_setCourses(this.value);\"><option value=\"select\">select</option>";
 $rs=mysql_query("select distinct(LevelOfTheCourse) from coursedetails",$con);
 while($re=mysql_fetch_array($rs)){ $level=$re["LevelOfTheCourse"]; echo"<option value=\"$level\">$level</option>"; }
-mysql_close($con);
+// mysql_close($con);
 print "</select><td>Course Name</td>
 <td><select name=\"course\" id=\"course1\" onChange=\"return xajax_setSection(document.getElementById('date1').value,document.getElementById('intake').value,this.value);\"><option value=\"select\">select</option></select></td></tr>
 <tr class=\"label\"><td>Section</td><td><select name=\"section\" id=\"section1\">
@@ -132,7 +132,7 @@ $slot=$_POST['slot'];
 $subname=$_POST['subject'];
 $subject=$_POST['subcode'];
 
-$con=mysql_connect("192.168.15.26","root","admin"); $db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.26","root","admin"); // $db=mysql_select_db("heos",$con);
 $selexist=mysql_query("select count(*) from studattendencemark where date='$date' and intake='$intake' and coursecode='$course' and subjectcode='$subject' and section='$section'",$con);
 if(mysql_result($selexist,0)==0){
 print "<form method=\"post\">
@@ -205,7 +205,7 @@ $course=$_POST['pocourse'];
 $section=$_POST['posection'];
 $subject=$_POST['posubjet'];
 $arobj=array();
-$con=mysql_connect("192.168.15.26","root","admin"); $db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.26","root","admin"); // $db=mysql_select_db("heos",$con);
 $arobj=$_POST['present']; $present=implode('*',$arobj);
 if(!empty($_POST['absent'])){ $arobj=$_POST['absent']; $absent=implode('*',$arobj);
 $arobj=$_POST['reason']; $reason=implode('*',$arobj); }
@@ -223,7 +223,7 @@ $course=$_POST['pocourse'];
 $section=$_POST['posection'];
 $subject=$_POST['posubjet'];
 $arobj=array();
-$con=mysql_connect("192.168.15.26","root","admin"); $db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.26","root","admin"); // $db=mysql_select_db("heos",$con);
 $arobj=$_POST['present']; $present=implode('*',$arobj);
 if(!empty($_POST['absent'])){ $arobj=$_POST['absent']; $absent=implode('*',$arobj);
 $arobj=$_POST['reason']; $reason=implode('*',$arobj); }

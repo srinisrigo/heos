@@ -8,8 +8,8 @@
 <?php
         print "<form action=\"studentcomplaintform.php\" method=\"post\" name=\"studentcomplaintform\">
         <table align=\"center\" border=0 class=\"label\" cellspacing=1 cellpadding=0><tr><td align=\"center\" colspan=\"6\"><b>STUDENT COMPLAINT FORM</b></td></tr>";
-        $con=mysql_connect("192.168.15.24","root","admin");
-        $db=mysql_select_db("heos",$con);
+        // $con=mysql_connect("192.168.15.24","root","admin");
+        // $db=mysql_select_db("heos",$con);
         $rs1=mysql_query("select studentregistration.studentidno,studentregistration.studentfirstname,studentregistration.studentsurname,studentinformationname.corraddress,studentinformationname.corrphoneno,studentinformationname.corrmobileno from studentregistration,studentinformationname where studentinformationname.studentidno = studentregistration.studentidno;",$con);
         while($res1=mysql_fetch_array($rs1))
         {
@@ -37,8 +37,8 @@
                 if(!empty($_POST['anonymous'])) $anonymous=$_POST['anonymous']; else $anonymous=0;
                 $sysdate=date('d-M-Y');
                 $Dat1=date('Y-m-d',strtotime($sysdate));
-                $con=mysql_connect("192.168.15.24","root","admin");
-                $db=mysql_select_db("heos",$con);
+                // $con=mysql_connect("192.168.15.24","root","admin");
+                // $db=mysql_select_db("heos",$con);
 
               if($anonymous!=checked)
                 {

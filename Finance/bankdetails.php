@@ -121,7 +121,7 @@ $f5 = ucfirst($f5);
 $f6 = ucfirst($f6);
 $f3 = ucfirst($f3);
 
-$con=mysql_connect("192.168.15.24","root","admin"); $db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.24","root","admin"); // $db=mysql_select_db("heos",$con);
 
 $query=mysql_query("select count(accountnumber) from bankdetails where accountnumber='$f2' and bankname='$f5'",$con);
 $AccountCount=mysql_result($query,0);
@@ -160,8 +160,8 @@ function fillPage($page)
 $_SESSION['pagevalueforBankDetails']=$page;
 $page  = (int) $page;
 $limit = 5;
-$con=mysql_connect("192.168.15.24","root","admin");
-$db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.24","root","admin");
+// $db=mysql_select_db("heos",$con);
 $result = mysql_query("select count(*) from bankdetails",$con);
 $total = mysql_result($result, 0);
 $pager  = getPagerData($total, $limit, $page);
@@ -257,7 +257,7 @@ $BankName=$DeleteVariables[1];
 $BranchName=$DeleteVariables[2];
 $total=0;$balance=1;
 
-$con=mysql_connect("192.168.15.24","root","admin"); $db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.24","root","admin"); // $db=mysql_select_db("heos",$con);
 $queryforAccountNo=mysql_query("select count(accountnumber) from balance where accountnumber='$AccountNumber'",$con);
 $BalanceTable=mysql_result($queryforAccountNo,0);
 
@@ -336,7 +336,7 @@ $f5 = ucfirst($f5);
 $f6 = ucfirst($f6);
 $f3 = ucfirst($f3);
 
-$con=mysql_connect("192.168.15.24","root","admin"); $db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.24","root","admin"); // $db=mysql_select_db("heos",$con);
 
 $queryBankDetailsUpdate=mysql_query("update bankdetails set accountname='$f3',openingbalance='$f4',branchname='$f6',sortcode='$f7',branchaddress='$f8' where accountnumber='$f2' and bankname='$f5'",$con);
 $querySelectBalance1="select * from balance where accountnumber='$f2' and bankname='$f5'";
@@ -365,8 +365,8 @@ function editFill()
 {
 $page=$_SESSION['pagevalueforBankDetails'];
 $limit = 5;
-$con=mysql_connect("192.168.15.24","root","admin");
-$db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.24","root","admin");
+// $db=mysql_select_db("heos",$con);
 $result =mysql_query("select count(*) from bankdetails",$con);
 $total = mysql_result($result, 0);
 $pager  = getPagerData($total, $limit, $page);
@@ -399,8 +399,8 @@ $ForEditFinal=  implode("", $ForEdit);
 
 if(array_key_exists($ForEditFinal,$arrayBankDetails))
 {
-$con=mysql_connect("192.168.15.24","root","admin");
-$db=mysql_select_db("heos",$con);
+// $con=mysql_connect("192.168.15.24","root","admin");
+// $db=mysql_select_db("heos",$con);
 $queryselectBankDetails1 =mysql_query("select recordid from bankdetails where accountnumber='$accountnumber'",$con);
 $recordid1 = mysql_result($queryselectBankDetails1, 0);
 print"<form align=\"center\" name=\"BankDetails\" method=\"post\">

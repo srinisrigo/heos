@@ -67,8 +67,8 @@ session_start();
         {
                 $ExamName=$_POST['ExamName'];
                 $ExamName = ucfirst($ExamName);
-                $con=mysql_connect("192.168.15.24","root","admin");
-                $db=mysql_select_db("heos",$con);
+                // $con=mysql_connect("192.168.15.24","root","admin");
+                // $db=mysql_select_db("heos",$con);
                 $queryExamcount=mysql_query("select count(ExamName) from examnames where ExamName='$ExamName'",$con);
                 $ExamCount=mysql_result($queryExamcount,0);
 
@@ -92,8 +92,8 @@ session_start();
                 $_SESSION['pagevalueforExamName']=$page;
                 $page  = (int) $page;
                 $limit = 10;
-                $con=mysql_connect("192.168.15.24","root","admin");
-                $db=mysql_select_db("heos",$con);
+                // $con=mysql_connect("192.168.15.24","root","admin");
+                // $db=mysql_select_db("heos",$con);
                 $result = mysql_query("select count(*) from examnames",$con);
                 $total = mysql_result($result, 0);
                 $pager  = getPagerData($total, $limit, $page);
@@ -162,8 +162,8 @@ session_start();
         {
                 $page=$_SESSION['pagevalueforExamName'];
                 $limit = 10;
-                $con=mysql_connect("192.168.15.24","root","admin");
-                $db=mysql_select_db("heos",$con);
+                // $con=mysql_connect("192.168.15.24","root","admin");
+                // $db=mysql_select_db("heos",$con);
                 $result =mysql_query("select count(*) from examnames",$con);
                 $total = mysql_result($result, 0);
                 $pager  = getPagerData($total, $limit, $page);
@@ -228,8 +228,8 @@ session_start();
                 $examidarray=array();
                 $examidarray=array_keys($examidforupdate);
                 $examid=$examidarray[0];
-                $con=mysql_connect("192.168.15.24","root","admin");
-                $db=mysql_select_db("heos",$con);
+                // $con=mysql_connect("192.168.15.24","root","admin");
+                // $db=mysql_select_db("heos",$con);
                 $queryExamexist=mysql_query("select count(*) from examnames where ExamName='$ExamName'",$con);
                 $Examcount=mysql_result($queryExamexist,0);
                 $examnamelen=strlen($ExamName);
@@ -243,8 +243,8 @@ session_start();
                 }
                 else
                 {
-                        $con=mysql_connect("192.168.15.24","root","admin");
-                        $db=mysql_select_db("heos",$con);
+                        // $con=mysql_connect("192.168.15.24","root","admin");
+                        // $db=mysql_select_db("heos",$con);
                         $queryExamUpdate=mysql_query("update examnames set ExamName='$ExamName' where ExamNameId='$examid'",$con);
                         echo "<script langauge=\"javascript\">alert('Updated Successfully!')</script>";
                         $page=$_SESSION['pagevalueforExamName'];
@@ -274,8 +274,8 @@ session_start();
         {
                 $examdelete=$_SESSION['examfordelete'];
                 $examarray=array_keys($examdelete);
-                $con=mysql_connect("192.168.15.24","root","admin");
-                $db=mysql_select_db("heos",$con);
+                // $con=mysql_connect("192.168.15.24","root","admin");
+                // $db=mysql_select_db("heos",$con);
 
                 $queryArrear=mysql_query("select count(ExamNameId) from arreardetails where ExamNameId='$examarray[0]'",$con);
                 $ArrearTab=mysql_result($queryArrear,0);

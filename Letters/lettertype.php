@@ -15,8 +15,8 @@
       if(isset($_POST['add']))
       {
          $letter=$_POST['lettertype'];
-         $con=mysql_connect("192.168.15.24","root","admin");
-         $db=mysql_select_db("heos",$con);
+         // $con=mysql_connect("192.168.15.24","root","admin");
+         // $db=mysql_select_db("heos",$con);
          if($letter=="")
           echo "Please Enter Data ";
          else
